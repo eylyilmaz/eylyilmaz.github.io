@@ -1,0 +1,57 @@
+# Eylül Yılmaz · Kişisel Web Sitesi
+
+Yazılım öğrencisi ve backend geliştirici adayı olarak kendimi, eğitimimi, teknik yeteneklerimi ve projelerimi tanıttığım kişisel portfolyo sitesi.
+
+**Canlı site:** https://eylyilmaz.github.io
+
+## Bölümler
+
+- **Giriş:** kısa tanıtım, “Projelerimi gör” ve GitHub profili bağlantıları
+- **Hakkımda:** backend geliştirme odağım ve öğrenme yaklaşımım
+- **Eğitim & Başarılar:** Anadolu Üniversitesi Bilişim Teknolojileri MYO, Arka-Yüz Yazılım Geliştirme (2. sınıf), Yüksek Onur Belgesi
+- **Teknik Yetenekler:** C#, ASP.NET Core, MySQL, HTML5, CSS3, JavaScript, Tailwind CSS
+- **Projelerim:**
+  - *Sigorta Takip Sistemi (Staj Projesi):* C#, ASP.NET Core MVC, Entity Framework Core ve MySQL ile poliçe, müşteri ve süreç takibi yapan web tabanlı sigorta yönetim sistemi
+  - *Sigorta Şirketi Sitesi:* HTML, CSS ve JavaScript ile hazırlanmış kurumsal tanıtım sitesi
+- **İletişim:** e-posta ve GitHub bağlantıları
+
+## Tasarım
+
+- Koyu tema; başlıklarda **Anton**, metinlerde **Inter** yazı tipi
+- Fareyi (veya dokunmatik ekranda parmağı) takip eden, canvas ile çizilen örümcek ağı arka planı
+- Sayfa kaydırıldıkça uzayan “örümcek ipi” ilerleme göstergesi
+- Mobil uyumlu düzen
+- Hareket azaltma tercihi (`prefers-reduced-motion`) açık olan ziyaretçilerde arka plan animasyonu kapanır
+
+## Teknolojiler
+
+| | |
+|---|---|
+| Yapı | Tek dosya: `index.html` (HTML5 + JavaScript) |
+| Stil | [Tailwind CSS](https://tailwindcss.com/) (CDN) ve özel CSS |
+| Yazı tipleri | Google Fonts: Anton, Inter |
+| Yayın | GitHub Pages |
+
+Derleme adımı, paket kurulumu veya sunucu gerektirmez.
+
+## Yerelde çalıştırma
+
+```bash
+git clone https://github.com/eylyilmaz/eylyilmaz.github.io.git
+cd eylyilmaz.github.io
+```
+
+Ardından `index.html` dosyasını tarayıcıda açın (veya VS Code “Live Server” gibi bir yerel sunucu kullanın).
+
+## Yayınlama
+
+Depo adı `eylyilmaz.github.io` olduğu için GitHub Pages siteyi `main` dalından otomatik yayınlar. `index.html` dosyasındaki değişiklikler gönderildikten kısa süre sonra canlı siteye yansır.
+
+## Diğer projeler
+
+- [vizyon](https://github.com/eylyilmaz/vizyon): TMDB tabanlı film ve dizi keşif uygulaması (statik sürüm)
+- [vizyon-v2](https://github.com/eylyilmaz/vizyon-v2): kullanıcı girişli, Node.js + MySQL destekli film/dizi takip uygulaması
+
+---
+
+© 2026 Eylül Yılmaz
