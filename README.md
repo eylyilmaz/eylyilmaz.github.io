@@ -52,7 +52,7 @@ Depo adı `eylyilmaz.github.io` olduğu için GitHub Pages siteyi `main` dalınd
 | Proje | Açıklama | Canlı site | Kaynak kodu |
 |---|---|---|---|
 | Vizyon | TMDB tabanlı film ve dizi keşif uygulaması (statik sürüm) | [eylyilmaz.github.io/vizyon](https://eylyilmaz.github.io/vizyon/) | [vizyon](https://github.com/eylyilmaz/vizyon) |
-| Vizyon v2 | Kullanıcı girişli, Node.js + MySQL destekli film/dizi takip uygulaması | Sunucu ve veritabanı gerektirdiği için yerelde çalıştırılır | [vizyon-v2](https://github.com/eylyilmaz/vizyon-v2) |
+| Vizyon v2 | Kullanıcı girişli, Node.js + MySQL destekli film/dizi takip uygulaması | [vizyon-v2.onrender.com](https://vizyon-v2.onrender.com) | [vizyon-v2](https://github.com/eylyilmaz/vizyon-v2) |
 
 ---
 
