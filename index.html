@@ -100,6 +100,8 @@
       background: radial-gradient(circle, rgba(225,29,46,.55) 1.3px, transparent 1.8px) 0 0 / 8px 8px;
       -webkit-mask: radial-gradient(ellipse at 20% 40%, #000 10%, transparent 70%); mask: radial-gradient(ellipse at 20% 40%, #000 10%, transparent 70%); }
     .h2:hover { animation: glitch .5s steps(2) 1; }
+    .logo { display: inline-block; text-shadow: -2px 0 rgba(0,229,255,.6), 2px 0 rgba(255,47,180,.6); animation: glitch .6s steps(2) .4s 1; }
+    .logo:hover { animation: glitch .5s steps(2) infinite; }
     .reveal.in .h2, .h2.reveal.in { animation: glitch .6s steps(2) .25s 1; }
     @keyframes glitch {
       0% { text-shadow: -2px 0 rgba(0,229,255,.55), 2px 0 rgba(255,47,180,.55); }
@@ -138,7 +140,7 @@
     #thread svg { pointer-events: auto; cursor: pointer; transition: transform .25s; }
     #thread svg:hover { transform: scale(1.25); }
 
-    @media (prefers-reduced-motion: reduce) { .reveal.in, .h2:hover, .reveal.in .h2 { animation: none; } .js .reveal:not(.in) { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { .reveal.in, .h2:hover, .reveal.in .h2, .logo, .logo:hover { animation: none; } .js .reveal:not(.in) { opacity: 1; } }
 
     /* Proje ızgarası: geniş kartlar tam satır, küçükler eşit boyda üçlü */
     .pgrid { display: grid; gap: 16px; }
@@ -297,7 +299,7 @@
   <div class="relative z-10 mx-auto max-w-5xl px-6 sm:px-8">
 
     <header class="flex items-center justify-between py-7">
-      <a href="#top" class="hidden font-display text-2xl tracking-wide sm:inline">E<span class="text-web">.</span>Y<span class="text-web">.</span></a>
+      <a href="#top" class="logo hidden font-display text-2xl tracking-wide sm:inline">E<span class="text-web">.</span>Y<span class="text-web">.</span></a>
       <nav class="flex w-full justify-between gap-3 text-[13px] font-medium text-mist sm:w-auto sm:justify-end sm:gap-7 sm:text-sm" aria-label="Ana menü">
         <a href="#hakkimda" class="transition-colors hover:text-white">Hakkımda</a>
         <a href="#egitim" class="transition-colors hover:text-white">Eğitim</a>
