@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="tr" class="scroll-smooth">
+<html lang="tr" class="js scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -86,6 +86,51 @@
     /* Bölüm aralıkları: iki bölüm arası 160px yerine 112px, footer üstü sıkı */
     main > section[id] { padding-top: 56px; padding-bottom: 56px; }
     main > section#iletisim { padding-bottom: 40px; }
+
+    /* Mobil menü: dar ekranda sığar, yine de taşarsa yana kayar */
+    @media (max-width: 639.98px) {
+      nav[aria-label="Ana menü"] { gap: 0; font-size: 12.5px; overflow-x: auto; scrollbar-width: none; margin: 0 -4px; }
+      nav[aria-label="Ana menü"]::-webkit-scrollbar { display: none; }
+      nav[aria-label="Ana menü"] a { padding: 6px 4px 8px; white-space: nowrap; }
+    }
+
+    /* Spider-Verse başlıklar: renk kayması + nokta deseni, hover'da glitch */
+    .h2 { position: relative; isolation: isolate; text-shadow: -2px 0 rgba(0,229,255,.55), 2px 0 rgba(255,47,180,.55); }
+    .h2::before { content: ""; position: absolute; z-index: -1; left: -18px; top: -14px; width: 150px; height: 74px; pointer-events: none;
+      background: radial-gradient(circle, rgba(225,29,46,.55) 1.3px, transparent 1.8px) 0 0 / 8px 8px;
+      -webkit-mask: radial-gradient(ellipse at 20% 40%, #000 10%, transparent 70%); mask: radial-gradient(ellipse at 20% 40%, #000 10%, transparent 70%); }
+    .h2:hover { animation: glitch .5s steps(2) 1; }
+    .reveal.in .h2, .h2.reveal.in { animation: glitch .6s steps(2) .25s 1; }
+    @keyframes glitch {
+      0% { text-shadow: -2px 0 rgba(0,229,255,.55), 2px 0 rgba(255,47,180,.55); }
+      25% { text-shadow: -6px 1px rgba(0,229,255,.9), 5px -1px rgba(255,47,180,.9); transform: translateX(1px); }
+      50% { text-shadow: 4px 0 rgba(0,229,255,.9), -4px 0 rgba(255,47,180,.9); transform: translateX(-1px); }
+      75% { text-shadow: -3px -1px rgba(0,229,255,.8), 3px 1px rgba(255,47,180,.8); transform: none; }
+      100% { text-shadow: -2px 0 rgba(0,229,255,.55), 2px 0 rgba(255,47,180,.55); }
+    }
+
+    /* Kaydırınca beliren bölümler (transform yerine translate: hover efektleriyle çakışmaz) */
+    .js .reveal:not(.in) { opacity: 0; }
+    .reveal.in { animation: rise .7s cubic-bezier(.2,.7,.2,1) both; animation-delay: var(--d, 0s); }
+    @keyframes rise { from { opacity: 0; translate: 0 28px; } to { opacity: 1; translate: none; } }
+
+    /* Proje durum rozetleri */
+    .pbadge { display: inline-flex; align-items: center; gap: 7px; border-radius: 999px; padding: 4px 11px; font-size: 12px; font-weight: 600; border: 1px solid; white-space: nowrap; }
+    .pbadge i { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+    .pbadge.live { color: #5ee6a0; border-color: rgba(94,230,160,.4); background: rgba(94,230,160,.07); }
+    .pbadge.live i { animation: livepulse 1.8s ease-out infinite; }
+    .pbadge.dev { color: #ffcf5c; border-color: rgba(255,207,92,.4); background: rgba(255,207,92,.07); }
+    @keyframes livepulse { 0% { box-shadow: 0 0 0 0 rgba(94,230,160,.6); } 100% { box-shadow: 0 0 0 7px rgba(94,230,160,0); } }
+
+    /* Onur rozeti */
+    .honor { display: inline-flex; align-items: center; gap: 8px; margin-top: 18px; border: 1px solid rgba(225,29,46,.55); background: rgba(225,29,46,.08); border-radius: 10px; padding: 7px 12px; font-size: 14px; font-weight: 600; color: #fff; }
+    .honor svg { color: #e11d2e; }
+
+    /* Sarkan örümcek: tıklayınca başa döner */
+    #thread svg { pointer-events: auto; cursor: pointer; transition: transform .25s; }
+    #thread svg:hover { transform: scale(1.25); }
+
+    @media (prefers-reduced-motion: reduce) { .reveal.in, .h2:hover, .reveal.in .h2 { animation: none; } .js .reveal:not(.in) { opacity: 1; } }
 
     /* Proje ızgarası: geniş kartlar tam satır, küçükler eşit boyda üçlü */
     .pgrid { display: grid; gap: 16px; }
@@ -336,8 +381,8 @@
       <!-- Eğitim -->
       <section id="egitim" class="scroll-mt-6 py-20">
         <h2 class="h2 text-4xl sm:text-5xl">Eğitim &amp; Başarılar</h2>
-        <div class="mt-9 grid gap-4 md:grid-cols-5">
-          <article class="card p-6 sm:p-7 md:col-span-3">
+        <div class="mt-9">
+          <article class="card p-6 sm:p-7">
             <svg class="corner-web" aria-hidden="true"><use href="#web"/></svg>
             <div class="flex h-11 w-11 items-center justify-center rounded-xl border border-edge text-web">
               <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 9 10-5 10 5-10 5L2 9Z"/><path d="M6 11.5V16c0 1.4 2.7 3 6 3s6-1.6 6-3v-4.5"/></svg>
@@ -345,14 +390,7 @@
             <h3 class="mt-6 text-xl font-semibold">Anadolu Üniversitesi</h3>
             <p class="mt-1 text-mist">Bilişim Teknolojileri Meslek Yüksekokulu</p>
             <p class="mt-4 leading-relaxed text-mist">Arka-Yüz Yazılım Geliştirme Bölümü, 2. sınıf.</p>
-          </article>
-          <article class="card p-6 sm:p-7 md:col-span-2">
-            <svg class="corner-web" aria-hidden="true"><use href="#web"/></svg>
-            <div class="flex h-11 w-11 items-center justify-center rounded-xl border border-web/50 text-web">
-              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="m8.5 14.5-1.5 7 5-3 5 3-1.5-7"/></svg>
-            </div>
-            <h3 class="mt-6 text-xl font-semibold">Yüksek Onur Belgesi</h3>
-            <p class="mt-3 leading-relaxed text-mist">Dönem başarılarım nedeniyle Yüksek Onur Belgesi almaya hak kazandım.</p>
+            <span class="honor"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="m8.5 14.5-1.5 7 5-3 5 3-1.5-7"/></svg>Yüksek Onur Belgesi</span>
           </article>
         </div>
       </section>
@@ -376,7 +414,7 @@
                 <div class="flex h-11 w-11 items-center justify-center rounded-xl border border-web/50 text-web">
                   <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M7 5v14M17 5v14M2 9.5h5M2 14.5h5M17 9.5h5M17 14.5h5"/></svg>
                 </div>
-                <span class="rounded-full border border-web/60 px-3 py-1 text-xs font-medium text-white"><span class="mr-1.5 inline-block h-1.5 w-1.5 rounded-full bg-web align-middle"></span>Öne çıkan</span>
+                <span class="flex flex-wrap items-center gap-2"><span class="pbadge live"><i></i>Yayında</span><span class="rounded-full border border-web/60 px-3 py-1 text-xs font-medium text-white"><span class="mr-1.5 inline-block h-1.5 w-1.5 rounded-full bg-web align-middle"></span>Öne çıkan</span></span>
               </div>
               <h3 class="mt-6 text-xl font-semibold leading-snug">Vizyon v2 <span class="font-normal text-mist">(Film &amp; Dizi Takip)</span></h3>
               <p class="mt-3 max-w-3xl leading-relaxed text-mist">Kullanıcı girişli film ve dizi takip uygulaması. Node.js (Express) backend; kayıt/giriş, kişisel listeler, bölüm takibi, profil istatistikleri ve izlediklerine göre öneriler. TMDB API'sine sunucu üzerinden vekil olarak bağlanır; MySQL uyumlu TiDB Cloud veritabanıyla Render üzerinde yayında.</p>
@@ -403,8 +441,11 @@
             <div class="split-rev">
               <a href="https://eylyilmaz.github.io/vizyon/" target="_blank" rel="noopener noreferrer" class="proj-shot block overflow-hidden rounded-xl border border-edge" aria-label="Vizyon ana sayfa ekran görüntüsü (canlı siteyi aç)"><img src="img/vizyon.webp" alt="Vizyon ana sayfa ekran görüntüsü" width="960" height="600" loading="lazy" class="block h-auto w-full" /></a>
               <div>
-                <div class="flex h-11 w-11 items-center justify-center rounded-xl border border-edge text-web">
+                <div class="flex items-center justify-between gap-4">
+                  <div class="flex h-11 w-11 items-center justify-center rounded-xl border border-edge text-web">
                   <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+                </div>
+                  <span class="pbadge live"><i></i>Yayında</span>
                 </div>
                 <h3 class="mt-6 text-xl font-semibold leading-snug">Vizyon <span class="font-normal text-mist">(Film &amp; Dizi Keşfet)</span></h3>
                 <p class="mt-3 leading-relaxed text-mist">Film ve dizileri keşfetmek, türe göre filtrelemek ve “Ne İzlesem?” sihirbazıyla öneri bulmak için hazırladığım statik web uygulaması.</p>
@@ -424,10 +465,13 @@
 
           <article class="card flex flex-col p-6 sm:p-7">
             <svg class="corner-web" aria-hidden="true"><use href="#web"/></svg>
-            <div class="flex h-11 w-11 items-center justify-center rounded-xl border border-edge text-web">
+            <div class="flex items-center justify-between gap-4">
+              <div class="flex h-11 w-11 items-center justify-center rounded-xl border border-edge text-web">
               <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="m9 14 2 2 4-4"/></svg>
             </div>
-            <h3 class="mt-6 text-xl font-semibold leading-snug">Dizge <span class="font-normal text-mist">(Geliştiriliyor)</span></h3>
+              <span class="pbadge dev"><i></i>Geliştiriliyor</span>
+            </div>
+            <h3 class="mt-6 text-xl font-semibold leading-snug">Dizge <span class="font-normal text-mist">(Takip &amp; Tahsilat)</span></h3>
             <p class="mt-3 leading-relaxed text-mist">Sigorta Takip Sistemi'ni ileri taşımak için geliştirdiğim takip ve tahsilat çalışma alanı. Node.js / Express ve MySQL ile backend ağırlıklı; YZ Destekli Kodlama dersindeki projemde de kullanıyorum.</p>
             <ul class="mt-6 flex flex-wrap gap-2" aria-label="Kullanılan teknolojiler">
               <li class="tag rounded-lg px-3 py-1.5 text-sm text-mist">Node.js</li>
@@ -661,6 +705,23 @@
       el.style.setProperty('--mx', (e.clientX - r.left) + 'px');
       el.style.setProperty('--my', (e.clientY - r.top) + 'px');
     }, { passive: true });
+
+    // Kaydırınca beliren öğeler
+    (() => {
+      const els = [];
+      document.querySelectorAll('main > section[id]').forEach(sec => {
+        let i = 0;
+        sec.querySelectorAll(':scope > .h2, :scope > p, .card, .node, .branch-row').forEach(el => { el.classList.add('reveal'); el.style.setProperty('--d', Math.min(i++, 6) * 0.08 + 's'); els.push(el); });
+      });
+      document.querySelectorAll('.stat').forEach((el, i) => { el.classList.add('reveal'); el.style.setProperty('--d', i * 0.08 + 's'); els.push(el); });
+      if (!('IntersectionObserver' in window)) { els.forEach(e => e.classList.add('in')); return; }
+      const ro = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); ro.unobserve(e.target); } }), { threshold: .12, rootMargin: '0px 0px -40px 0px' });
+      els.forEach(e => ro.observe(e));
+    })();
+
+    // sarkan örümceğe tıkla: ip yukarı çekilir, sayfa başa döner
+    document.querySelector('#thread svg').addEventListener('click', () => scrollTo({ top: 0, behavior: 'smooth' }));
+    document.querySelector('#thread svg').insertAdjacentHTML('afterbegin', '<title>Başa dön</title>');
 
     // örümceğe tıkla: projeksiyon yeniden yayılır
     (() => {
