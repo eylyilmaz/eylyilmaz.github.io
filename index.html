@@ -222,12 +222,71 @@
         <h2 class="h2 text-4xl sm:text-5xl">Projelerim</h2>
         <div class="mt-9 grid gap-4 md:grid-cols-2">
 
+          <article class="card flex flex-col p-6 sm:p-7 md:col-span-2">
+            <svg class="corner-web" aria-hidden="true"><use href="#web"/></svg>
+            <div class="flex items-center justify-between gap-4">
+              <div class="flex h-11 w-11 items-center justify-center rounded-xl border border-web/50 text-web">
+                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M7 5v14M17 5v14M2 9.5h5M2 14.5h5M17 9.5h5M17 14.5h5"/></svg>
+              </div>
+              <span class="rounded-full border border-web/60 px-3 py-1 text-xs font-medium text-white"><span class="mr-1.5 inline-block h-1.5 w-1.5 rounded-full bg-web align-middle"></span>Öne çıkan</span>
+            </div>
+            <h3 class="mt-6 text-xl font-semibold leading-snug">Vizyon v2 <span class="font-normal text-mist">(Film &amp; Dizi Takip)</span></h3>
+            <p class="mt-3 max-w-3xl leading-relaxed text-mist">Kullanıcı girişli film ve dizi takip uygulaması. Node.js (Express) backend; kayıt/giriş, kişisel listeler, bölüm takibi, profil istatistikleri ve izlediklerine göre öneriler. TMDB API'sine sunucu üzerinden vekil olarak bağlanır; MySQL uyumlu TiDB Cloud veritabanıyla Render üzerinde yayında.</p>
+            <ul class="mt-6 flex flex-wrap gap-2" aria-label="Kullanılan teknolojiler">
+              <li class="tag rounded-lg px-3 py-1.5 text-sm text-mist">Node.js</li>
+              <li class="tag rounded-lg px-3 py-1.5 text-sm text-mist">Express</li>
+              <li class="tag rounded-lg px-3 py-1.5 text-sm text-mist">MySQL</li>
+              <li class="tag rounded-lg px-3 py-1.5 text-sm text-mist">TiDB Cloud</li>
+              <li class="tag rounded-lg px-3 py-1.5 text-sm text-mist">Render</li>
+              <li class="tag rounded-lg px-3 py-1.5 text-sm text-mist">TMDB API</li>
+            </ul>
+            <div class="mt-6 flex flex-wrap gap-3">
+              <a href="https://vizyon-v2.onrender.com/" target="_blank" rel="noopener noreferrer" class="web-btn rounded-lg bg-web px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-red-500">Canlı site</a>
+              <a href="https://github.com/eylyilmaz/vizyon-v2" target="_blank" rel="noopener noreferrer" class="web-btn rounded-lg border border-blue/60 bg-navy px-4 py-2.5 text-sm font-semibold text-white transition hover:border-white">Kaynak kod</a>
+            </div>
+            <p class="mt-3 text-xs text-mist">Ücretsiz sunucu uykudaysa ilk açılış 30-60 saniye sürebilir.</p>
+          </article>
+
+          <article class="card flex flex-col p-6 sm:p-7">
+            <svg class="corner-web" aria-hidden="true"><use href="#web"/></svg>
+            <div class="flex h-11 w-11 items-center justify-center rounded-xl border border-edge text-web">
+              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+            </div>
+            <h3 class="mt-6 text-xl font-semibold leading-snug">Vizyon <span class="font-normal text-mist">(Film &amp; Dizi Keşfet)</span></h3>
+            <p class="mt-3 leading-relaxed text-mist">Film ve dizileri keşfetmek, türe göre filtrelemek ve “Ne İzlesem?” sihirbazıyla öneri bulmak için hazırladığım statik web uygulaması. Anime ve Asya yapımları için ayrı seçenekler içerir.</p>
+            <ul class="mt-6 flex flex-wrap gap-2" aria-label="Kullanılan teknolojiler">
+              <li class="tag rounded-lg px-3 py-1.5 text-sm text-mist">HTML</li>
+              <li class="tag rounded-lg px-3 py-1.5 text-sm text-mist">CSS</li>
+              <li class="tag rounded-lg px-3 py-1.5 text-sm text-mist">JavaScript</li>
+              <li class="tag rounded-lg px-3 py-1.5 text-sm text-mist">TMDB API</li>
+            </ul>
+            <div class="mt-auto flex flex-wrap gap-3 pt-6">
+              <a href="https://eylyilmaz.github.io/vizyon/" target="_blank" rel="noopener noreferrer" class="web-btn rounded-lg bg-web px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-red-500">Canlı site</a>
+              <a href="https://github.com/eylyilmaz/vizyon" target="_blank" rel="noopener noreferrer" class="web-btn rounded-lg border border-blue/60 bg-navy px-4 py-2.5 text-sm font-semibold text-white transition hover:border-white">Kaynak kod</a>
+            </div>
+          </article>
+
+          <article class="card flex flex-col p-6 sm:p-7">
+            <svg class="corner-web" aria-hidden="true"><use href="#web"/></svg>
+            <div class="flex h-11 w-11 items-center justify-center rounded-xl border border-edge text-web">
+              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="m9 14 2 2 4-4"/></svg>
+            </div>
+            <h3 class="mt-6 text-xl font-semibold leading-snug">Dizge <span class="font-normal text-mist">(Ders Projesi)</span></h3>
+            <p class="mt-3 leading-relaxed text-mist">Takip ve tahsilat çalışma alanı. YZ Destekli Kodlama dersi kapsamında Node.js / Express ve MySQL ile geliştirdiğim backend ağırlıklı uygulama.</p>
+            <ul class="mt-6 flex flex-wrap gap-2" aria-label="Kullanılan teknolojiler">
+              <li class="tag rounded-lg px-3 py-1.5 text-sm text-mist">Node.js</li>
+              <li class="tag rounded-lg px-3 py-1.5 text-sm text-mist">Express</li>
+              <li class="tag rounded-lg px-3 py-1.5 text-sm text-mist">MySQL</li>
+            </ul>
+            <p class="mt-auto pt-6 text-sm text-mist"><span class="mr-2 inline-block h-2 w-2 rounded-full bg-blue"></span>Kaynak kod gizli (private)</p>
+          </article>
+
           <article class="card flex flex-col p-6 sm:p-7">
             <svg class="corner-web" aria-hidden="true"><use href="#web"/></svg>
             <div class="flex h-11 w-11 items-center justify-center rounded-xl border border-edge text-web">
               <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.2 7.8 8 9 4.8-1.2 8-4.5 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg>
             </div>
-            <h3 class="mt-6 text-xl font-semibold leading-snug">Sigorta Takip Sistemi <span class="font-normal text-mist">(Staj Projesi)</span></h3>
+            <h3 class="mt-6 text-xl font-semibold leading-snug">Sigorta Takip Sistemi <span class="font-normal text-mist">(Kişisel Proje)</span></h3>
             <p class="mt-3 leading-relaxed text-mist">C#, ASP.NET Core MVC, Entity Framework Core ve MySQL kullanarak geliştirdiğim kapsamlı web tabanlı sigorta yönetim sistemi. Poliçe, müşteri ve süreç takibi üzerine kuruldu.</p>
             <ul class="mt-6 flex flex-wrap gap-2" aria-label="Kullanılan teknolojiler">
               <li class="tag rounded-lg px-3 py-1.5 text-sm text-mist">C#</li>
@@ -258,7 +317,7 @@
       <section id="iletisim" class="scroll-mt-6 py-20 text-center">
         <h2 class="h2 mx-auto inline-block text-left text-4xl sm:text-5xl">İletişim</h2>
         <p class="mx-auto mt-8 max-w-md text-mist">Bir fırsat, proje ya da sadece merhaba demek için bana yazabilirsin.</p>
-        <div class="mx-auto mt-8 flex max-w-lg flex-col gap-3 sm:flex-row">
+        <div class="mx-auto mt-8 flex max-w-2xl flex-col gap-3 sm:flex-row">
           <a href="mailto:eyluuly@hotmail.com" class="web-btn flex flex-1 items-center justify-center gap-3 rounded-xl bg-web px-6 py-4 font-semibold transition hover:bg-red-500">
             <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
             E-posta gönder
@@ -266,6 +325,10 @@
           <a href="https://github.com/eylyilmaz" target="_blank" rel="noopener noreferrer" class="web-btn flex flex-1 items-center justify-center gap-3 rounded-xl border border-blue/60 bg-navy px-6 py-4 font-semibold transition hover:border-white">
             <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.64 1.59.24 2.76.12 3.05.74.81 1.18 1.84 1.18 3.1 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
             GitHub
+          </a>
+          <a href="https://www.linkedin.com/in/eyl%C3%BCl-y%C4%B1lmaz-799178452/" target="_blank" rel="noopener noreferrer" class="web-btn flex flex-1 items-center justify-center gap-3 rounded-xl border border-blue/60 bg-navy px-6 py-4 font-semibold transition hover:border-white">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg>
+            LinkedIn
           </a>
         </div>
       </section>
@@ -277,8 +340,9 @@
   <script>
     // Yetenek listesi
     const skills = [
-      ['C#', 'Backend'], ['ASP.NET Core', 'Backend'], ['MySQL', 'Veritabanı'], ['HTML5', 'Arayüz'],
-      ['CSS3', 'Arayüz'], ['JavaScript', 'Arayüz'], ['Tailwind CSS', 'Arayüz']
+      ['C#', 'Backend'], ['ASP.NET Core', 'Backend'], ['Node.js', 'Backend'], ['Express', 'Backend'],
+      ['MySQL', 'Veritabanı'], ['HTML5', 'Arayüz'], ['CSS3', 'Arayüz'], ['JavaScript', 'Arayüz'],
+      ['Tailwind CSS', 'Arayüz'], ['Git / GitHub', 'Araç']
     ];
     document.getElementById('skills').innerHTML = skills.map(([n, c]) => `
       <li class="card flex items-center justify-between px-5 py-4">
