@@ -77,22 +77,18 @@
 
     /* Gruplu yetenekler */
     .skg { display: grid; gap: 16px; }
-    @media (min-width: 768px) { .skg { display: block; columns: 2; column-gap: 16px; } .skg .card { break-inside: avoid; margin-bottom: 16px; } }
+    @media (min-width: 768px) { .skg { grid-template-columns: 1fr 1fr; } }
     .skg .card { padding: 24px; }
     .skg h3 { display: flex; align-items: center; justify-content: space-between; font-family: Anton, Impact, sans-serif; font-weight: 400; font-size: 24px; letter-spacing: .02em; text-transform: uppercase; }
     .skg h3 em { font-family: Inter, sans-serif; font-style: normal; font-size: 12px; text-transform: none; letter-spacing: 0; color: #9ea3c0; border: 1px solid #1d2140; border-radius: 999px; padding: 3px 10px; }
-    .sk { margin-top: 16px; }
-    .sk-top { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; font-weight: 500; }
-    .sk-top i { font-style: normal; font-size: 12px; color: #9ea3c0; white-space: nowrap; }
-    .sk-bar { margin-top: 7px; height: 4px; border-radius: 4px; background: #1d2140; overflow: hidden; }
-    .sk-bar u { display: block; height: 100%; width: 0; border-radius: 4px; background: linear-gradient(90deg, #2b50d9, #e11d2e); transition: width 1.1s cubic-bezier(.2,.7,.2,1); }
-    .skg.seen .sk-bar u { width: var(--w); }
-    .sk-use { margin-top: 7px; display: flex; flex-wrap: wrap; gap: 6px; }
-    .sk-use a { font-size: 12px; color: #9ea3c0; border: 1px solid #1d2140; border-radius: 6px; padding: 2px 8px; text-decoration: none; transition: border-color .2s, color .2s; }
-    .sk-use a:hover { border-color: #e11d2e; color: #fff; }
+    .sk-list { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; }
+    .sk-list li { display: flex; align-items: center; gap: 8px; border: 1px solid #1d2140; background: #090b16; border-radius: 10px; padding: 8px 12px; font-weight: 500; font-size: 15px; transition: border-color .2s, box-shadow .2s; }
+    .sk-list li::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #e11d2e; box-shadow: 0 0 8px rgba(225,29,46,.8); }
+    .sk-list li:hover { border-color: #e11d2e; box-shadow: 0 0 18px -6px rgba(225,29,46,.7); }
 
     /* Vizyon v2 mimarisi */
-    .flow { display: grid; align-items: center; }
+    .flow { display: grid; }
+    .flow > .node { display: flex; flex-direction: column; justify-content: center; }
     .node { position: relative; background: #0d0f1c; border: 1px solid #1d2140; border-radius: 16px; padding: 18px 20px; }
     .node.main { border-color: rgba(225,29,46,.7); box-shadow: 0 0 50px -18px rgba(225,29,46,.8); }
     .node h4 { font-weight: 600; font-size: 17px; color: #fff; }
@@ -106,14 +102,17 @@
     @keyframes pkt-v { from { top: -4px; } to { top: calc(100% - 4px); } }
     @keyframes pkt-h { from { left: -4px; } to { left: calc(100% - 4px); } }
     @media (min-width: 1024px) {
-      .flow { grid-template-columns: 1fr 110px 1.15fr 110px 1fr; }
+      .flow { grid-template-columns: 1fr 96px 1fr 96px 1fr; align-items: stretch; }
+      .flow > .wire { align-self: center; }
+      .branch-row > .node { height: 100%; }
+      .branch-row { align-items: stretch !important; } .branch-row > .wire { align-self: center; }
       .flow > .wire, .branch-row > .wire { width: 100%; height: 2px; background: repeating-linear-gradient(90deg, rgba(255,255,255,.28) 0 5px, transparent 5px 10px); }
       .wire::after { top: 50% !important; margin: -4px 0 0; animation-name: pkt-h; }
       .wire em { left: 50%; top: -22px; transform: translateX(-50%); }
       .branch { grid-column: 4 / 6; gap: 18px; }
-      .branch-row { display: grid; grid-template-columns: 110px 1fr; align-items: center; }
+      .branch-row { display: grid; grid-template-columns: 96px 1fr; }
     }
-    @media (prefers-reduced-motion: reduce) { .wire::after { animation: none; } .sk-bar u { transition: none; } }
+    @media (prefers-reduced-motion: reduce) { .wire::after { animation: none; } }
 
     /* Hero: tavana yansıyan web-shooter hologramı */
     .float-tag { animation: bob 6s ease-in-out infinite; }
@@ -138,13 +137,11 @@
     .holo.on .holo-ring { animation: draw 1.6s ease-out .2s forwards; }
     .holo.on .holo-spider path, .holo.on .holo-spider circle { animation: draw .9s ease-out .8s forwards; }
     .holo.on .holo-tag { animation: tagin .45s ease-out forwards; animation-delay: calc(1.3s + var(--i) * .09s); }
-    .holo:not(.on) > * { opacity: 0 !important; transition: opacity .18s; }
     @keyframes spread { 0% { clip-path: circle(0% at 50% 50%); opacity: 0; } 12% { opacity: 1; } 100% { clip-path: circle(72% at 50% 50%); opacity: 1; } }
     @keyframes draw { to { stroke-dashoffset: 0; } }
     @keyframes tagin { from { opacity: 0; filter: blur(4px); } to { opacity: 1; filter: none; } }
     @keyframes flick { 0%,100% { opacity: 1; } 90% { opacity: .55; } 91% { opacity: 1; } 93% { opacity: .7; } 94% { opacity: 1; } }
-    .shooter-dot { box-shadow: 0 0 10px #e11d2e; }
-    #shooter[aria-pressed="false"] .shooter-dot { background: #3a3f63; box-shadow: none; }
+    #holo-spider { cursor: pointer; pointer-events: auto; }
     @media (prefers-reduced-motion: reduce) {
       .float-tag, .holo.on * { animation: none !important; }
       .holo-web path, .holo-ring, .holo-spider path, .holo-spider circle { stroke-dashoffset: 0; }
@@ -234,14 +231,14 @@
         </div>
 
       <!-- Sağ taraf: web-shooter'ın tavana yansıttığı hologram (Civil War jenerik sonrası sahnesine selam) -->
-      <div class="relative mx-auto w-full max-w-[16rem] pb-14 sm:max-w-[22rem] lg:max-w-[26rem]">
+      <div class="relative mx-auto w-full max-w-[16rem] sm:max-w-[22rem] lg:max-w-[26rem]">
         <div id="holo" class="holo on relative aspect-square">
           <div class="holo-light" aria-hidden="true"></div>
           <svg viewBox="0 0 400 400" class="holo-web absolute inset-0 h-full w-full" aria-hidden="true">
             <g><path pathLength="1" d="M200 200 L390.0 200.0 M200 200 L364.5 295.0 M200 200 L295.0 364.5 M200 200 L200.0 390.0 M200 200 L105.0 364.5 M200 200 L35.5 295.0 M200 200 L10.0 200.0 M200 200 L35.5 105.0 M200 200 L105.0 35.5 M200 200 L200.0 10.0 M200 200 L295.0 35.5 M200 200 L364.5 105.0 "/><path pathLength="1" d="M245.0 200.0 Q239.1 210.5 239.0 222.5 Q228.6 228.6 222.5 239.0 Q210.5 239.1 200.0 245.0 Q189.5 239.1 177.5 239.0 Q171.4 228.6 161.0 222.5 Q160.9 210.5 155.0 200.0 Q160.9 189.5 161.0 177.5 Q171.4 171.4 177.5 161.0 Q189.5 160.9 200.0 155.0 Q210.5 160.9 222.5 161.0 Q228.6 171.4 239.0 177.5 Q239.1 189.5 245.0 200.0 Z M280.0 200.0 Q269.5 218.6 269.3 240.0 Q250.9 250.9 240.0 269.3 Q218.6 269.5 200.0 280.0 Q181.4 269.5 160.0 269.3 Q149.1 250.9 130.7 240.0 Q130.5 218.6 120.0 200.0 Q130.5 181.4 130.7 160.0 Q149.1 149.1 160.0 130.7 Q181.4 130.5 200.0 120.0 Q218.6 130.5 240.0 130.7 Q250.9 149.1 269.3 160.0 Q269.5 181.4 280.0 200.0 Z M315.0 200.0 Q300.0 226.8 299.6 257.5 Q273.2 273.2 257.5 299.6 Q226.8 300.0 200.0 315.0 Q173.2 300.0 142.5 299.6 Q126.8 273.2 100.4 257.5 Q100.0 226.8 85.0 200.0 Q100.0 173.2 100.4 142.5 Q126.8 126.8 142.5 100.4 Q173.2 100.0 200.0 85.0 Q226.8 100.0 257.5 100.4 Q273.2 126.8 299.6 142.5 Q300.0 173.2 315.0 200.0 Z M350.0 200.0 Q330.4 234.9 329.9 275.0 Q295.5 295.5 275.0 329.9 Q234.9 330.4 200.0 350.0 Q165.1 330.4 125.0 329.9 Q104.5 295.5 70.1 275.0 Q69.6 234.9 50.0 200.0 Q69.6 165.1 70.1 125.0 Q104.5 104.5 125.0 70.1 Q165.1 69.6 200.0 50.0 Q234.9 69.6 275.0 70.1 Q295.5 104.5 329.9 125.0 Q330.4 165.1 350.0 200.0 Z M385.0 200.0 Q360.8 243.1 360.2 292.5 Q317.7 317.7 292.5 360.2 Q243.1 360.8 200.0 385.0 Q156.9 360.8 107.5 360.2 Q82.3 317.7 39.8 292.5 Q39.2 243.1 15.0 200.0 Q39.2 156.9 39.8 107.5 Q82.3 82.3 107.5 39.8 Q156.9 39.2 200.0 15.0 Q243.1 39.2 292.5 39.8 Q317.7 82.3 360.2 107.5 Q360.8 156.9 385.0 200.0 Z "/></g>
             <circle class="holo-ring" pathLength="1" cx="200" cy="200" r="190"/>
           </svg>
-          <svg viewBox="0 0 100 100" class="holo-spider absolute left-1/2 top-1/2 h-[34%] w-[34%] -translate-x-1/2 -translate-y-1/2" aria-hidden="true">
+          <svg viewBox="0 0 100 100" id="holo-spider" class="holo-spider absolute left-1/2 top-1/2 h-[34%] w-[34%] -translate-x-1/2 -translate-y-1/2" aria-hidden="true">
             <g fill="none" stroke-linecap="round" stroke-linejoin="round">
               <path pathLength="1" d="M46 40 L34 29 L31 12 M45 44 L28 40 L16 28 M45 52 L28 58 L19 75 M46 58 L34 71 L32 90 M54 40 L66 29 L69 12 M55 44 L72 40 L84 28 M55 52 L72 58 L81 75 M54 58 L66 71 L68 90"/>
               <circle pathLength="1" cx="50" cy="34" r="6"/>
@@ -273,9 +270,6 @@
             <span class="float-tag tech-tag flex items-center gap-1.5 whitespace-nowrap rounded-lg border border-blue/60 bg-navy px-2.5 py-1.5 text-xs font-medium sm:gap-2 sm:px-3.5 sm:py-2 sm:text-sm" style="animation-delay:-4.5s"><i class="h-1.5 w-1.5 rounded-full bg-blue"></i>HTML5</span>
           </div>
         </div>
-        <button id="shooter" type="button" aria-pressed="true" title="Hologramı kapat / aç" class="web-btn absolute bottom-0 left-1/2 flex -translate-x-1/2 items-center gap-2 rounded-full border border-web/60 bg-card px-4 py-2 text-xs font-semibold uppercase tracking-wider text-mist transition hover:border-web hover:text-white">
-          <span class="shooter-dot h-2 w-2 rounded-full bg-web"></span>web-shooter
-        </button>
       </div>
       </section>
 
@@ -324,7 +318,6 @@
       <!-- Yetenekler -->
       <section id="yetenekler" class="scroll-mt-6 py-20">
         <h2 class="h2 text-4xl sm:text-5xl">Teknik Yetenekler</h2>
-        <p class="mt-6 max-w-2xl text-mist">Her teknolojinin altında onu kullandığım projeler var; tıklayınca projeye gider.</p>
         <div class="skg mt-9" id="skills"></div>
       </section>
 
@@ -392,8 +385,8 @@
             <div class="flex h-11 w-11 items-center justify-center rounded-xl border border-edge text-web">
               <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="m9 14 2 2 4-4"/></svg>
             </div>
-            <h3 class="mt-6 text-xl font-semibold leading-snug">Dizge <span class="font-normal text-mist">(Ders Projesi)</span></h3>
-            <p class="mt-3 leading-relaxed text-mist">Takip ve tahsilat çalışma alanı. YZ Destekli Kodlama dersi kapsamında Node.js / Express ve MySQL ile geliştirdiğim backend ağırlıklı uygulama.</p>
+            <h3 class="mt-6 text-xl font-semibold leading-snug">Dizge <span class="font-normal text-mist">(Geliştiriliyor)</span></h3>
+            <p class="mt-3 leading-relaxed text-mist">Sigorta Takip Sistemi'ni ileri taşımak için geliştirdiğim takip ve tahsilat çalışma alanı. Node.js / Express ve MySQL ile backend ağırlıklı; YZ Destekli Kodlama dersindeki projemde de kullanıyorum.</p>
             <ul class="mt-6 flex flex-wrap gap-2" aria-label="Kullanılan teknolojiler">
               <li class="tag rounded-lg px-3 py-1.5 text-sm text-mist">Node.js</li>
               <li class="tag rounded-lg px-3 py-1.5 text-sm text-mist">Express</li>
@@ -497,28 +490,20 @@
   </div>
 
   <script>
-    // Yetenekler: kategori → teknoloji → kullanıldığı projeler (proje kartlarındaki etiketlerle aynı)
-    const P = { v2: 'Vizyon v2', v: 'Vizyon', d: 'Dizge', st: 'Sigorta Takip', ss: 'Sigorta Şirketi Sitesi', pf: 'Bu portfolyo' };
+    // Yetenekler
     const groups = [
-      ['Backend', [['Node.js', 'v2 d'], ['Express', 'v2 d'], ['C#', 'st'], ['ASP.NET Core MVC', 'st'], ['Entity Framework Core', 'st']]],
-      ['Veritabanı', [['MySQL', 'v2 d st'], ['TiDB Cloud (MySQL uyumlu)', 'v2']]],
-      ['Arayüz', [['JavaScript', 'v2 v ss pf'], ['HTML5', 'v2 v ss pf'], ['CSS3', 'v2 v ss pf'], ['Tailwind CSS', 'pf']]],
-      ['Araç & Servis', [['Git / GitHub', 'v2 v d st ss pf'], ['TMDB API', 'v2 v'], ['Render', 'v2'], ['GitHub Pages', 'v pf']]],
+      ['Backend', ['Node.js', 'Express', 'C#', 'ASP.NET Core MVC', 'Entity Framework Core']],
+      ['Veritabanı', ['MySQL', 'TiDB Cloud']],
+      ['Arayüz', ['JavaScript', 'HTML5', 'CSS3', 'Tailwind CSS']],
+      ['Araç & Servis', ['Git / GitHub', 'TMDB API', 'Render', 'GitHub Pages']],
     ];
-    const total = Object.keys(P).length;
     document.getElementById('skills').innerHTML = groups.map(([g, items]) => `
       <article class="card">
         <svg class="corner-web" aria-hidden="true"><use href="#web"/></svg>
         <h3>${g}<em>${items.length} teknoloji</em></h3>
-        ${items.map(([n, ps]) => { const k = ps.split(' '); return `
-        <div class="sk">
-          <div class="sk-top">${n}<i>${k.length} projede</i></div>
-          <div class="sk-bar"><u style="--w:${Math.max(18, k.length / total * 100)}%"></u></div>
-          <div class="sk-use">${k.map(x => `<a href="#projeler">${P[x]}</a>`).join('')}</div>
-        </div>`; }).join('')}
+        <ul class="sk-list">${items.map(n => `<li>${n}</li>`).join('')}</ul>
       </article>`).join('');
-    const techCount = groups.reduce((a, [, it]) => a + it.length, 0);
-    document.getElementById('st-tech').dataset.count = techCount;
+    document.getElementById('st-tech').dataset.count = groups.reduce((a, [, it]) => a + it.length, 0);
 
     // Ekrana girince: yetenek çubukları dolar, sayaçlar sayar
     const countUp = (el) => {
@@ -529,10 +514,9 @@
     };
     const io = new IntersectionObserver((es) => es.forEach(e => {
       if (!e.isIntersecting) return;
-      if (e.target.classList.contains('skg')) e.target.classList.add('seen'); else countUp(e.target);
+      countUp(e.target);
       io.unobserve(e.target);
     }), { threshold: .3 });
-    io.observe(document.getElementById('skills'));
     document.querySelectorAll('.stat b[data-count]').forEach(b => io.observe(b));
 
     // GitHub katkısı: profil README'sindeki günlük güncellenen trace.svg'den okunur
@@ -616,14 +600,11 @@
       frame();
     })();
 
-    // web-shooter: projeksiyonu kapat / tekrar yay
+    // örümceğe tıkla: projeksiyon yeniden yayılır
     (() => {
-      const holo = document.getElementById('holo'), btn = document.getElementById('shooter');
-      btn.addEventListener('click', () => {
-        const on = !holo.classList.contains('on');
-        holo.classList.remove('on');
-        if (on) { void holo.offsetWidth; holo.classList.add('on'); }
-        btn.setAttribute('aria-pressed', String(on));
+      const holo = document.getElementById('holo');
+      document.getElementById('holo-spider').addEventListener('click', () => {
+        holo.classList.remove('on'); void holo.offsetWidth; holo.classList.add('on');
       });
     })();
 
