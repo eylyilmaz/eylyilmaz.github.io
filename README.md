@@ -57,3 +57,7 @@ Depo adı `eylyilmaz.github.io` olduğu için GitHub Pages siteyi `main` dalınd
 ---
 
 © 2026 Eylül Yılmaz
+
+## Stil notu
+
+Sayfa artık Tailwind'in CDN script'ini kullanmıyor; kullanılan sınıflar `style.css` içinde derlenmiş halde. `index.html`'e **yeni** bir Tailwind sınıfı eklenirse `style.css`'te karşılığı olmayabilir: geçici olarak `<script src="https://cdn.tailwindcss.com"></script>` ile renk ayarlarını (`night, card, edge, web, blue, navy, mist`) geri koyup sayfanın ürettiği CSS'i `style.css`'e kopyalamak yeterli.
