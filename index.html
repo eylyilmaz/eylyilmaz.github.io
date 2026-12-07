@@ -59,6 +59,10 @@
     #webcanvas { position: fixed; inset: 0; z-index: 1; pointer-events: none; }
 
 
+    /* Bölüm aralıkları: iki bölüm arası 160px yerine 112px, footer üstü sıkı */
+    main > section[id] { padding-top: 56px; padding-bottom: 56px; }
+    main > section#iletisim { padding-bottom: 40px; }
+
     /* Proje ızgarası: geniş kartlar tam satır, küçükler eşit boyda üçlü */
     .pgrid { display: grid; gap: 16px; }
     @media (min-width: 768px) { .pgrid { grid-template-columns: 1fr 1fr; } .pgrid > .wide, .pgrid > :last-child { grid-column: 1 / -1; } }
