@@ -127,18 +127,33 @@
     .wire::after { content: ""; position: absolute; left: 50%; width: 8px; height: 8px; margin-left: -4px; border-radius: 50%; background: #e11d2e; box-shadow: 0 0 12px #e11d2e; animation: pkt-v 2.2s linear infinite; }
     .wire.rev::after { animation-direction: reverse; background: #fff; box-shadow: 0 0 10px #fff; }
     .wire em { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); white-space: nowrap; font-style: normal; font-size: 11px; color: #9ea3c0; letter-spacing: .04em; }
-    .branch { display: grid; gap: 0; }
+    .branch { position: relative; }
+    .branch-row { position: relative; }
     @keyframes pkt-v { from { top: -4px; } to { top: calc(100% - 4px); } }
     @keyframes pkt-h { from { left: -4px; } to { left: calc(100% - 4px); } }
+    /* Dar ekran: API altından çatallanır, TiDB ve TMDB yan yana */
+    @media (max-width: 1023.98px) {
+      .branch { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding-top: 26px; }
+      .branch::after { content: ""; position: absolute; left: 50%; top: 0; width: 2px; height: 26px; margin-left: -1px; background: repeating-linear-gradient(180deg, rgba(255,255,255,.28) 0 5px, transparent 5px 10px); }
+      .branch::before { content: ""; position: absolute; top: 26px; left: calc(25% - 3px); right: calc(25% - 3px); height: 2px; background: repeating-linear-gradient(90deg, rgba(255,255,255,.28) 0 5px, transparent 5px 10px); }
+      .branch-row { display: flex; flex-direction: column; align-items: stretch; }
+      .branch-row > .wire { align-self: center; height: 40px; }
+      .branch-row > .node { flex: 1; }
+    }
+    /* Geniş ekran: API sağından çatal, iki kola ayrılır */
     @media (min-width: 1024px) {
-      .flow { grid-template-columns: 1fr 96px 1fr 96px 1fr; align-items: center; }
+      .flow { grid-template-columns: 1fr 96px 1fr 120px 1fr; align-items: center; }
       .flow > .wire { align-self: center; }
-      .branch-row { align-items: stretch !important; } .branch-row > .wire { align-self: center; }
       .flow > .wire, .branch-row > .wire { width: 100%; height: 2px; background: repeating-linear-gradient(90deg, rgba(255,255,255,.28) 0 5px, transparent 5px 10px); }
       .wire::after { top: 50% !important; margin: -4px 0 0; animation-name: pkt-h; }
       .wire em { left: 50%; top: -22px; transform: translateX(-50%); }
-      .branch { grid-column: 4 / 6; gap: 12px; }
-      .branch-row { display: grid; grid-template-columns: 96px 1fr; }
+      .branch { grid-column: 4 / 6; display: grid; gap: 12px; }
+      .branch::after { content: ""; position: absolute; left: 0; top: 50%; width: 24px; height: 2px; margin-top: -1px; background: repeating-linear-gradient(90deg, rgba(255,255,255,.28) 0 5px, transparent 5px 10px); }
+      .branch-row { display: grid; grid-template-columns: 120px 1fr; align-items: center; }
+      .branch-row > .wire { margin-left: 24px; width: calc(100% - 24px); }
+      .branch-row::before { content: ""; position: absolute; left: 23px; width: 2px; background: repeating-linear-gradient(180deg, rgba(255,255,255,.28) 0 5px, transparent 5px 10px); }
+      .branch-row:first-child::before { top: 50%; bottom: -6px; }
+      .branch-row:last-child::before { top: -6px; bottom: 50%; }
     }
     @media (prefers-reduced-motion: reduce) { .wire::after { animation: none; } }
 
