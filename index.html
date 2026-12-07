@@ -58,6 +58,63 @@
     /* Fareyi takip eden ağ */
     #webcanvas { position: fixed; inset: 0; z-index: 1; pointer-events: none; }
 
+
+    /* Proje ızgarası: geniş kartlar tam satır, küçükler eşit boyda üçlü */
+    .pgrid { display: grid; gap: 16px; }
+    @media (min-width: 768px) { .pgrid { grid-template-columns: 1fr 1fr; } .pgrid > .wide, .pgrid > :last-child { grid-column: 1 / -1; } }
+    @media (min-width: 1024px) { .pgrid { grid-template-columns: repeat(3, 1fr); } .pgrid > :last-child:not(.wide) { grid-column: auto; } }
+    .split-rev { display: grid; gap: 28px; }
+    @media (min-width: 1024px) { .split-rev { grid-template-columns: 1fr 1.05fr; align-items: center; } }
+
+    /* Sayaç şeridi */
+    .stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    @media (min-width: 768px) { .stats { grid-template-columns: repeat(4, 1fr); } }
+    .stat { position: relative; overflow: hidden; background: #0d0f1c; border: 1px solid #1d2140; border-radius: 16px; padding: 22px 22px 18px; }
+    .stat::before { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at 1px 1px, rgba(225,29,46,.22) 1px, transparent 1.5px) 0 0/9px 9px; -webkit-mask: linear-gradient(135deg, transparent 45%, #000); mask: linear-gradient(135deg, transparent 45%, #000); pointer-events: none; }
+    .stat b { display: block; font-family: Anton, Impact, sans-serif; font-weight: 400; font-size: clamp(38px, 6vw, 54px); line-height: 1; color: #fff; text-shadow: 3px 3px 0 #e11d2e; font-variant-numeric: tabular-nums; }
+    .stat span { display: block; margin-top: 10px; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: #9ea3c0; }
+    .stat small { display: block; margin-top: 2px; font-size: 12px; color: #5d6288; }
+
+    /* Gruplu yetenekler */
+    .skg { display: grid; gap: 16px; }
+    @media (min-width: 768px) { .skg { display: block; columns: 2; column-gap: 16px; } .skg .card { break-inside: avoid; margin-bottom: 16px; } }
+    .skg .card { padding: 24px; }
+    .skg h3 { display: flex; align-items: center; justify-content: space-between; font-family: Anton, Impact, sans-serif; font-weight: 400; font-size: 24px; letter-spacing: .02em; text-transform: uppercase; }
+    .skg h3 em { font-family: Inter, sans-serif; font-style: normal; font-size: 12px; text-transform: none; letter-spacing: 0; color: #9ea3c0; border: 1px solid #1d2140; border-radius: 999px; padding: 3px 10px; }
+    .sk { margin-top: 16px; }
+    .sk-top { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; font-weight: 500; }
+    .sk-top i { font-style: normal; font-size: 12px; color: #9ea3c0; white-space: nowrap; }
+    .sk-bar { margin-top: 7px; height: 4px; border-radius: 4px; background: #1d2140; overflow: hidden; }
+    .sk-bar u { display: block; height: 100%; width: 0; border-radius: 4px; background: linear-gradient(90deg, #2b50d9, #e11d2e); transition: width 1.1s cubic-bezier(.2,.7,.2,1); }
+    .skg.seen .sk-bar u { width: var(--w); }
+    .sk-use { margin-top: 7px; display: flex; flex-wrap: wrap; gap: 6px; }
+    .sk-use a { font-size: 12px; color: #9ea3c0; border: 1px solid #1d2140; border-radius: 6px; padding: 2px 8px; text-decoration: none; transition: border-color .2s, color .2s; }
+    .sk-use a:hover { border-color: #e11d2e; color: #fff; }
+
+    /* Vizyon v2 mimarisi */
+    .flow { display: grid; align-items: center; }
+    .node { position: relative; background: #0d0f1c; border: 1px solid #1d2140; border-radius: 16px; padding: 18px 20px; }
+    .node.main { border-color: rgba(225,29,46,.7); box-shadow: 0 0 50px -18px rgba(225,29,46,.8); }
+    .node h4 { font-weight: 600; font-size: 17px; color: #fff; }
+    .node .k { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: #e11d2e; font-weight: 600; }
+    .node p { margin-top: 6px; font-size: 14px; line-height: 1.55; color: #9ea3c0; }
+    .wire { position: relative; justify-self: center; width: 2px; height: 54px; background: repeating-linear-gradient(180deg, rgba(255,255,255,.28) 0 5px, transparent 5px 10px); }
+    .wire::after { content: ""; position: absolute; left: 50%; width: 8px; height: 8px; margin-left: -4px; border-radius: 50%; background: #e11d2e; box-shadow: 0 0 12px #e11d2e; animation: pkt-v 2.2s linear infinite; }
+    .wire.rev::after { animation-direction: reverse; background: #fff; box-shadow: 0 0 10px #fff; }
+    .wire em { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); white-space: nowrap; font-style: normal; font-size: 11px; color: #9ea3c0; letter-spacing: .04em; }
+    .branch { display: grid; gap: 0; }
+    @keyframes pkt-v { from { top: -4px; } to { top: calc(100% - 4px); } }
+    @keyframes pkt-h { from { left: -4px; } to { left: calc(100% - 4px); } }
+    @media (min-width: 1024px) {
+      .flow { grid-template-columns: 1fr 110px 1.15fr 110px 1fr; }
+      .flow > .wire, .branch-row > .wire { width: 100%; height: 2px; background: repeating-linear-gradient(90deg, rgba(255,255,255,.28) 0 5px, transparent 5px 10px); }
+      .wire::after { top: 50% !important; margin: -4px 0 0; animation-name: pkt-h; }
+      .wire em { left: 50%; top: -22px; transform: translateX(-50%); }
+      .branch { grid-column: 4 / 6; gap: 18px; }
+      .branch-row { display: grid; grid-template-columns: 110px 1fr; align-items: center; }
+    }
+    @media (prefers-reduced-motion: reduce) { .wire::after { animation: none; } .sk-bar u { transition: none; } }
+
     /* Hero: tavana yansıyan web-shooter hologramı */
     .float-tag { animation: bob 6s ease-in-out infinite; }
     @keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
@@ -76,11 +133,10 @@
     .holo-spider { filter: drop-shadow(0 0 6px #e11d2e) drop-shadow(0 0 18px rgba(225,29,46,.6)); }
     .holo-tag { opacity: 0; }
     /* açılış: ışık yayılır → ağ çizilir → örümcek belirir → etiketler yansır */
-    .holo.on .holo-light { animation: spread 1.1s cubic-bezier(.2,.7,.2,1) both, flick 7s steps(1) 1.6s infinite; }
+    .holo.on .holo-light { animation: spread 1.1s cubic-bezier(.2,.7,.2,1) both; }
     .holo.on .holo-web path { animation: draw 1.4s cubic-bezier(.3,.6,.2,1) .35s forwards; }
     .holo.on .holo-ring { animation: draw 1.6s ease-out .2s forwards; }
     .holo.on .holo-spider path, .holo.on .holo-spider circle { animation: draw .9s ease-out .8s forwards; }
-    .holo.on .holo-spider { animation: flick 5s steps(1) 2.2s infinite; }
     .holo.on .holo-tag { animation: tagin .45s ease-out forwards; animation-delay: calc(1.3s + var(--i) * .09s); }
     .holo:not(.on) > * { opacity: 0 !important; transition: opacity .18s; }
     @keyframes spread { 0% { clip-path: circle(0% at 50% 50%); opacity: 0; } 12% { opacity: 1; } 100% { clip-path: circle(72% at 50% 50%); opacity: 1; } }
@@ -217,20 +273,27 @@
             <span class="float-tag tech-tag flex items-center gap-1.5 whitespace-nowrap rounded-lg border border-blue/60 bg-navy px-2.5 py-1.5 text-xs font-medium sm:gap-2 sm:px-3.5 sm:py-2 sm:text-sm" style="animation-delay:-4.5s"><i class="h-1.5 w-1.5 rounded-full bg-blue"></i>HTML5</span>
           </div>
         </div>
-        <button id="shooter" type="button" aria-pressed="true" class="web-btn absolute bottom-0 left-1/2 flex -translate-x-1/2 items-center gap-2 rounded-full border border-web/60 bg-card px-4 py-2 text-xs font-semibold uppercase tracking-wider text-mist transition hover:border-web hover:text-white">
+        <button id="shooter" type="button" aria-pressed="true" title="Hologramı kapat / aç" class="web-btn absolute bottom-0 left-1/2 flex -translate-x-1/2 items-center gap-2 rounded-full border border-web/60 bg-card px-4 py-2 text-xs font-semibold uppercase tracking-wider text-mist transition hover:border-web hover:text-white">
           <span class="shooter-dot h-2 w-2 rounded-full bg-web"></span>web-shooter
         </button>
       </div>
+      </section>
+
+      <!-- Sayaç şeridi -->
+      <section aria-label="Kısaca rakamlarla" class="pb-6">
+        <div class="stats">
+          <div class="stat"><b data-count="5">5</b><span>Proje</span><small>backend + arayüz</small></div>
+          <div class="stat"><b id="st-tech">0</b><span>Teknoloji</span><small>backend ağırlıklı</small></div>
+          <div class="stat"><b id="st-contrib">–</b><span>GitHub katkısı</span><small>son 1 yıl · her gün güncellenir</small></div>
+          <div class="stat"><b data-count="2">2</b><span>Canlı site</span><small>Render · GitHub Pages</small></div>
+        </div>
       </section>
 
       <!-- Hakkımda -->
       <section id="hakkimda" class="scroll-mt-6 py-20">
         <h2 class="h2 text-4xl sm:text-5xl">Hakkımda</h2>
         <p class="mt-8 max-w-2xl text-lg leading-relaxed text-mist">
-          Anadolu Üniversitesi'nde <span class="text-white">Arka-Yüz Yazılım Geliştirme</span> 2. sınıf öğrencisiyim. Web teknolojileri ve özellikle <span class="text-white">backend geliştirme</span> üzerine kendimi geliştiriyorum: Node.js / Express ve C# / ASP.NET Core ile sunucu tarafı uygulamalar, MySQL ile veritabanı tasarımı.
-        </p>
-        <p class="mt-5 max-w-2xl text-lg leading-relaxed text-mist">
-          Yeni teknolojiler öğrenmeyi, kod yazmayı ve öğrendiklerimi gerçek projelere dönüştürmeyi seviyorum. Örneğin <span class="text-white">Vizyon v2</span>'yi kullanıcı girişi, kendi sunucusu ve veritabanıyla birlikte yayına aldım. Şu an staj ve yeni projelere açığım.
+          Anadolu Üniversitesi <span class="text-white">Arka-Yüz Yazılım Geliştirme</span> öğrencisiyim. Node.js ve C# / ASP.NET Core ile sunucu tarafında, MySQL ile veritabanında kendimi geliştiriyor; öğrendiklerimi yayında çalışan projelere dönüştürüyorum.
         </p>
       </section>
 
@@ -261,15 +324,16 @@
       <!-- Yetenekler -->
       <section id="yetenekler" class="scroll-mt-6 py-20">
         <h2 class="h2 text-4xl sm:text-5xl">Teknik Yetenekler</h2>
-        <ul class="mt-9 grid gap-3 sm:grid-cols-2" id="skills"></ul>
+        <p class="mt-6 max-w-2xl text-mist">Her teknolojinin altında onu kullandığım projeler var; tıklayınca projeye gider.</p>
+        <div class="skg mt-9" id="skills"></div>
       </section>
 
       <!-- Projeler -->
       <section id="projeler" class="scroll-mt-6 py-20">
         <h2 class="h2 text-4xl sm:text-5xl">Projelerim</h2>
-        <div class="mt-9 grid gap-4 md:grid-cols-2">
+        <div class="pgrid mt-9">
 
-          <article class="card flex flex-col p-6 sm:p-7 md:col-span-2">
+          <article class="card wide flex flex-col p-6 sm:p-7">
             <svg class="corner-web" aria-hidden="true"><use href="#web"/></svg>
             <div class="grid gap-7 lg:grid-cols-[1.05fr_1fr] lg:items-center">
               <div>
@@ -299,23 +363,27 @@
             </div>
           </article>
 
-          <article class="card flex flex-col p-6 sm:p-7">
+          <article class="card wide flex flex-col p-6 sm:p-7">
             <svg class="corner-web" aria-hidden="true"><use href="#web"/></svg>
-            <a href="https://eylyilmaz.github.io/vizyon/" target="_blank" rel="noopener noreferrer" class="proj-shot block overflow-hidden rounded-xl border border-edge mb-6" aria-label="Vizyon ana sayfa ekran görüntüsü (canlı siteyi aç)"><img src="img/vizyon.webp" alt="Vizyon ana sayfa ekran görüntüsü" width="960" height="600" loading="lazy" class="block h-auto w-full" /></a>
-            <div class="flex h-11 w-11 items-center justify-center rounded-xl border border-edge text-web">
-              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
-            </div>
-            <h3 class="mt-6 text-xl font-semibold leading-snug">Vizyon <span class="font-normal text-mist">(Film &amp; Dizi Keşfet)</span></h3>
-            <p class="mt-3 leading-relaxed text-mist">Film ve dizileri keşfetmek, türe göre filtrelemek ve “Ne İzlesem?” sihirbazıyla öneri bulmak için hazırladığım statik web uygulaması. Anime ve Asya yapımları için ayrı seçenekler içerir.</p>
-            <ul class="mt-6 flex flex-wrap gap-2" aria-label="Kullanılan teknolojiler">
-              <li class="tag rounded-lg px-3 py-1.5 text-sm text-mist">HTML</li>
-              <li class="tag rounded-lg px-3 py-1.5 text-sm text-mist">CSS</li>
-              <li class="tag rounded-lg px-3 py-1.5 text-sm text-mist">JavaScript</li>
-              <li class="tag rounded-lg px-3 py-1.5 text-sm text-mist">TMDB API</li>
-            </ul>
-            <div class="mt-auto flex flex-wrap gap-3 pt-6">
-              <a href="https://eylyilmaz.github.io/vizyon/" target="_blank" rel="noopener noreferrer" class="web-btn rounded-lg bg-web px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-red-500">Canlı site</a>
-              <a href="https://github.com/eylyilmaz/vizyon" target="_blank" rel="noopener noreferrer" class="web-btn rounded-lg border border-blue/60 bg-navy px-4 py-2.5 text-sm font-semibold text-white transition hover:border-white">Kaynak kod</a>
+            <div class="split-rev">
+              <a href="https://eylyilmaz.github.io/vizyon/" target="_blank" rel="noopener noreferrer" class="proj-shot block overflow-hidden rounded-xl border border-edge" aria-label="Vizyon ana sayfa ekran görüntüsü (canlı siteyi aç)"><img src="img/vizyon.webp" alt="Vizyon ana sayfa ekran görüntüsü" width="960" height="600" loading="lazy" class="block h-auto w-full" /></a>
+              <div>
+                <div class="flex h-11 w-11 items-center justify-center rounded-xl border border-edge text-web">
+                  <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+                </div>
+                <h3 class="mt-6 text-xl font-semibold leading-snug">Vizyon <span class="font-normal text-mist">(Film &amp; Dizi Keşfet)</span></h3>
+                <p class="mt-3 leading-relaxed text-mist">Film ve dizileri keşfetmek, türe göre filtrelemek ve “Ne İzlesem?” sihirbazıyla öneri bulmak için hazırladığım statik web uygulaması. Anime ve Asya yapımları için ayrı seçenekler içerir.</p>
+                <ul class="mt-6 flex flex-wrap gap-2" aria-label="Kullanılan teknolojiler">
+                  <li class="tag rounded-lg px-3 py-1.5 text-sm text-mist">HTML</li>
+                  <li class="tag rounded-lg px-3 py-1.5 text-sm text-mist">CSS</li>
+                  <li class="tag rounded-lg px-3 py-1.5 text-sm text-mist">JavaScript</li>
+                  <li class="tag rounded-lg px-3 py-1.5 text-sm text-mist">TMDB API</li>
+                </ul>
+                <div class="mt-6 flex flex-wrap gap-3">
+                  <a href="https://eylyilmaz.github.io/vizyon/" target="_blank" rel="noopener noreferrer" class="web-btn rounded-lg bg-web px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-red-500">Canlı site</a>
+                  <a href="https://github.com/eylyilmaz/vizyon" target="_blank" rel="noopener noreferrer" class="web-btn rounded-lg border border-blue/60 bg-navy px-4 py-2.5 text-sm font-semibold text-white transition hover:border-white">Kaynak kod</a>
+                </div>
+              </div>
             </div>
           </article>
 
@@ -347,6 +415,7 @@
               <li class="tag rounded-lg px-3 py-1.5 text-sm text-mist">Entity Framework Core</li>
               <li class="tag rounded-lg px-3 py-1.5 text-sm text-mist">MySQL</li>
             </ul>
+            <p class="mt-auto pt-6 text-sm text-mist"><span class="mr-2 inline-block h-2 w-2 rounded-full bg-blue"></span>Kaynak kod paylaşılmadı</p>
           </article>
 
           <article class="card flex flex-col p-6 sm:p-7">
@@ -363,6 +432,43 @@
             </ul>
           </article>
 
+        </div>
+      </section>
+
+      <!-- Vizyon v2 mimarisi -->
+      <section id="mimari" class="scroll-mt-6 py-20">
+        <h2 class="h2 text-4xl sm:text-5xl">Vizyon v2 Nasıl Çalışıyor?</h2>
+        <p class="mt-6 max-w-2xl text-mist">Öne çıkan projemin arka yüzü: tarayıcı yalnızca kendi sunucumla konuşuyor; veritabanı ve film verisi sunucunun arkasında.</p>
+        <div class="flow mt-12">
+          <div class="node">
+            <div class="k">İstemci</div>
+            <h4>Tarayıcı</h4>
+            <p>HTML, CSS ve JavaScript arayüzü. Arama, listeye ekleme, bölüm işaretleme.</p>
+          </div>
+          <div class="wire"><em>istek / JSON</em></div>
+          <div class="node main">
+            <div class="k">Sunucu · Render</div>
+            <h4>Node.js + Express API</h4>
+            <p>Kayıt / giriş, kişisel listeler, bölüm takibi, profil istatistikleri ve öneriler.</p>
+          </div>
+          <div class="branch">
+            <div class="branch-row">
+              <div class="wire"><em>SQL</em></div>
+              <div class="node">
+                <div class="k">Veritabanı</div>
+                <h4>TiDB Cloud</h4>
+                <p>MySQL uyumlu. Kullanıcılar, listeler ve izleme kayıtları.</p>
+              </div>
+            </div>
+            <div class="branch-row">
+              <div class="wire rev"><em>vekil istek</em></div>
+              <div class="node">
+                <div class="k">Dış servis</div>
+                <h4>TMDB API</h4>
+                <p>Film ve dizi verisi. İstekler sunucu üzerinden geçer, anahtar tarayıcıya hiç inmez.</p>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -391,18 +497,53 @@
   </div>
 
   <script>
-    // Yetenek listesi
-    const skills = [
-      ['C#', 'Backend'], ['ASP.NET Core', 'Backend'], ['Node.js', 'Backend'], ['Express', 'Backend'],
-      ['MySQL', 'Veritabanı'], ['HTML5', 'Arayüz'], ['CSS3', 'Arayüz'], ['JavaScript', 'Arayüz'],
-      ['Tailwind CSS', 'Arayüz'], ['Git / GitHub', 'Araç']
+    // Yetenekler: kategori → teknoloji → kullanıldığı projeler (proje kartlarındaki etiketlerle aynı)
+    const P = { v2: 'Vizyon v2', v: 'Vizyon', d: 'Dizge', st: 'Sigorta Takip', ss: 'Sigorta Şirketi Sitesi', pf: 'Bu portfolyo' };
+    const groups = [
+      ['Backend', [['Node.js', 'v2 d'], ['Express', 'v2 d'], ['C#', 'st'], ['ASP.NET Core MVC', 'st'], ['Entity Framework Core', 'st']]],
+      ['Veritabanı', [['MySQL', 'v2 d st'], ['TiDB Cloud (MySQL uyumlu)', 'v2']]],
+      ['Arayüz', [['JavaScript', 'v2 v ss pf'], ['HTML5', 'v2 v ss pf'], ['CSS3', 'v2 v ss pf'], ['Tailwind CSS', 'pf']]],
+      ['Araç & Servis', [['Git / GitHub', 'v2 v d st ss pf'], ['TMDB API', 'v2 v'], ['Render', 'v2'], ['GitHub Pages', 'v pf']]],
     ];
-    document.getElementById('skills').innerHTML = skills.map(([n, c]) => `
-      <li class="card flex items-center justify-between px-5 py-4">
-        <svg class="corner-web" style="width:90px;height:90px" aria-hidden="true"><use href="#web"/></svg>
-        <span class="flex items-center gap-3 font-medium"><span class="h-2 w-2 rounded-full bg-web"></span>${n}</span>
-        <span class="text-xs text-mist">${c}</span>
-      </li>`).join('');
+    const total = Object.keys(P).length;
+    document.getElementById('skills').innerHTML = groups.map(([g, items]) => `
+      <article class="card">
+        <svg class="corner-web" aria-hidden="true"><use href="#web"/></svg>
+        <h3>${g}<em>${items.length} teknoloji</em></h3>
+        ${items.map(([n, ps]) => { const k = ps.split(' '); return `
+        <div class="sk">
+          <div class="sk-top">${n}<i>${k.length} projede</i></div>
+          <div class="sk-bar"><u style="--w:${Math.max(18, k.length / total * 100)}%"></u></div>
+          <div class="sk-use">${k.map(x => `<a href="#projeler">${P[x]}</a>`).join('')}</div>
+        </div>`; }).join('')}
+      </article>`).join('');
+    const techCount = groups.reduce((a, [, it]) => a + it.length, 0);
+    document.getElementById('st-tech').dataset.count = techCount;
+
+    // Ekrana girince: yetenek çubukları dolar, sayaçlar sayar
+    const countUp = (el) => {
+      const to = +el.dataset.count; if (!to) return;
+      const t0 = performance.now(), dur = 900;
+      const step = (t) => { const p = Math.min(1, (t - t0) / dur); el.textContent = Math.round(to * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(step); };
+      requestAnimationFrame(step);
+    };
+    const io = new IntersectionObserver((es) => es.forEach(e => {
+      if (!e.isIntersecting) return;
+      if (e.target.classList.contains('skg')) e.target.classList.add('seen'); else countUp(e.target);
+      io.unobserve(e.target);
+    }), { threshold: .3 });
+    io.observe(document.getElementById('skills'));
+    document.querySelectorAll('.stat b[data-count]').forEach(b => io.observe(b));
+
+    // GitHub katkısı: profil README'sindeki günlük güncellenen trace.svg'den okunur
+    fetch('https://raw.githubusercontent.com/eylyilmaz/eylyilmaz/main/assets/trace.svg')
+      .then(r => r.ok ? r.text() : Promise.reject())
+      .then(t => {
+        const texts = [...new DOMParser().parseFromString(t, 'image/svg+xml').querySelectorAll('text')].map(x => x.textContent.trim());
+        const i = texts.findIndex(x => x.startsWith('katkı'));
+        const n = parseInt(texts[i - 1], 10);
+        if (i > 0 && n > 0) { const b = document.getElementById('st-contrib'); b.dataset.count = n; b.textContent = '0'; io.observe(b); }
+      }).catch(() => {});
 
     // Örümcek ipi kaydırma ilerlemesine göre uzar
     const thread = document.querySelector('#thread i');
