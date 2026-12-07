@@ -50,18 +50,11 @@
     .tag { border: 1px solid #1d2140; transition: border-color .3s, background-color .3s, color .3s; }
     .card:hover .tag { border-color: #2b50d9; background: rgba(43,80,217,.12); color: #fff; }
 
-    /* Butonlarda hover: imlecin girdiği yerden ağ yayılır */
+    /* Butonlarda hover: imleç noktasında yumuşak parlama */
     .web-btn { position: relative; overflow: hidden; isolation: isolate; transition: transform .25s cubic-bezier(.2,.7,.2,1), box-shadow .25s, background-color .25s, border-color .25s; }
-    .web-btn::before {
-      content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-      background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20200%20200%27%3E%3Cpath%20d%3D%27M100%20100L100.0%20-40.0M100%20100L170.0%20-21.2M100%20100L221.2%2030.0M100%20100L240.0%20100.0M100%20100L221.2%20170.0M100%20100L170.0%20221.2M100%20100L100.0%20240.0M100%20100L30.0%20221.2M100%20100L-21.2%20170.0M100%20100L-40.0%20100.0M100%20100L-21.2%2030.0M100%20100L30.0%20-21.2M100.0%2078.0Q104.9%2081.7%20111.0%2080.9Q113.4%2086.6%20119.1%2089.0Q118.3%2095.1%20122.0%20100.0Q118.3%20104.9%20119.1%20111.0Q113.4%20113.4%20111.0%20119.1Q104.9%20118.3%20100.0%20122.0Q95.1%20118.3%2089.0%20119.1Q86.6%20113.4%2080.9%20111.0Q81.7%20104.9%2078.0%20100.0Q81.7%2095.1%2080.9%2089.0Q86.6%2086.6%2089.0%2080.9Q95.1%2081.7%20100.0%2078.0M100.0%2056.0Q109.8%2063.4%20122.0%2061.9Q126.8%2073.2%20138.1%2078.0Q136.6%2090.2%20144.0%20100.0Q136.6%20109.8%20138.1%20122.0Q126.8%20126.8%20122.0%20138.1Q109.8%20136.6%20100.0%20144.0Q90.2%20136.6%2078.0%20138.1Q73.2%20126.8%2061.9%20122.0Q63.4%20109.8%2056.0%20100.0Q63.4%2090.2%2061.9%2078.0Q73.2%2073.2%2078.0%2061.9Q90.2%2063.4%20100.0%2056.0M100.0%2032.0Q115.1%2043.5%20134.0%2041.1Q141.4%2058.6%20158.9%2066.0Q156.5%2084.9%20168.0%20100.0Q156.5%20115.1%20158.9%20134.0Q141.4%20141.4%20134.0%20158.9Q115.1%20156.5%20100.0%20168.0Q84.9%20156.5%2066.0%20158.9Q58.6%20141.4%2041.1%20134.0Q43.5%20115.1%2032.0%20100.0Q43.5%2084.9%2041.1%2066.0Q58.6%2058.6%2066.0%2041.1Q84.9%2043.5%20100.0%2032.0M100.0%206.0Q120.9%2021.9%20147.0%2018.6Q157.2%2042.8%20181.4%2053.0Q178.1%2079.1%20194.0%20100.0Q178.1%20120.9%20181.4%20147.0Q157.2%20157.2%20147.0%20181.4Q120.9%20178.1%20100.0%20194.0Q79.1%20178.1%2053.0%20181.4Q42.8%20157.2%2018.6%20147.0Q21.9%20120.9%206.0%20100.0Q21.9%2079.1%2018.6%2053.0Q42.8%2042.8%2053.0%2018.6Q79.1%2021.9%20100.0%206.0%27%20fill%3D%27none%27%20stroke%3D%27white%27%20stroke-opacity%3D%27.5%27%20stroke-width%3D%271.1%27%2F%3E%3C%2Fsvg%3E") no-repeat;
-      background-size: 230px 230px; background-position: calc(var(--mx, 50%) - 115px) calc(var(--my, 50%) - 115px);
-      clip-path: circle(0px at var(--mx, 50%) var(--my, 50%)); transition: clip-path .55s cubic-bezier(.2,.7,.2,1);
-    }
     .web-btn::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0; transition: opacity .3s;
       background: radial-gradient(120px circle at var(--mx, 50%) var(--my, 50%), rgba(255,255,255,.22), transparent 70%); }
     .web-btn:hover, .web-btn:focus-visible { transform: translateY(-2px); box-shadow: 0 10px 26px -10px rgba(225,29,46,.75); }
-    .web-btn:hover::before, .web-btn:focus-visible::before { clip-path: circle(260px at var(--mx, 50%) var(--my, 50%)); }
     .web-btn:hover::after { opacity: 1; }
     .web-btn:active { transform: translateY(0) scale(.97); transition-duration: .08s; }
 
@@ -204,7 +197,7 @@
 
     @media (prefers-reduced-motion: reduce) {
       .intro > * { animation: none; opacity: 1; }
-      .card, .card .corner-web, .web-btn, .web-btn::before { transition: none; }
+      .card, .card .corner-web, .web-btn { transition: none; }
       .card:hover, .card:focus-within { transform: none; }
       html { scroll-behavior: auto; }
     }
