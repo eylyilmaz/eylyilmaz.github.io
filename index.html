@@ -122,6 +122,14 @@
     .pbadge.dev { color: #ffcf5c; border-color: rgba(255,207,92,.4); background: rgba(255,207,92,.07); }
     @keyframes livepulse { 0% { box-shadow: 0 0 0 0 rgba(94,230,160,.6); } 100% { box-shadow: 0 0 0 7px rgba(94,230,160,0); } }
 
+    /* Eğitim: iki eşit kart */
+    .edu { display: grid; gap: 16px; }
+    @media (min-width: 768px) { .edu { grid-template-columns: 1fr 1fr; } }
+    .now { margin-top: 14px; display: grid; gap: 12px; list-style: none; padding: 0; }
+    .now-row { display: flex; gap: 12px; align-items: flex-start; font-size: 14.5px; line-height: 1.5; color: #9ea3c0; }
+    .now-row b { display: block; color: #fff; font-weight: 600; font-size: 13px; letter-spacing: .04em; text-transform: uppercase; }
+    .now-ic { flex: none; display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 9px; border: 1px solid #1d2140; color: #e11d2e; }
+
     /* Onur rozeti */
     .honor { display: inline-flex; align-items: center; gap: 8px; margin-top: 18px; border: 1px solid rgba(225,29,46,.55); background: rgba(225,29,46,.08); border-radius: 10px; padding: 7px 12px; font-size: 14px; font-weight: 600; color: #fff; }
     .honor svg { color: #e11d2e; }
@@ -381,7 +389,7 @@
       <!-- Eğitim -->
       <section id="egitim" class="scroll-mt-6 py-20">
         <h2 class="h2 text-4xl sm:text-5xl">Eğitim &amp; Başarılar</h2>
-        <div class="mt-9">
+        <div class="edu mt-9">
           <article class="card p-6 sm:p-7">
             <svg class="corner-web" aria-hidden="true"><use href="#web"/></svg>
             <div class="flex h-11 w-11 items-center justify-center rounded-xl border border-edge text-web">
@@ -391,6 +399,18 @@
             <p class="mt-1 text-mist">Bilişim Teknolojileri Meslek Yüksekokulu</p>
             <p class="mt-4 leading-relaxed text-mist">Arka-Yüz Yazılım Geliştirme Bölümü, 2. sınıf.</p>
             <span class="honor"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="m8.5 14.5-1.5 7 5-3 5 3-1.5-7"/></svg>Yüksek Onur Belgesi</span>
+          </article>
+          <article class="card p-6 sm:p-7">
+            <svg class="corner-web" aria-hidden="true"><use href="#web"/></svg>
+            <div class="flex items-center justify-between gap-4">
+              <div class="flex h-11 w-11 items-center justify-center rounded-xl border border-edge text-web"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+              <span class="pbadge live"><i></i>Staja açık</span>
+            </div>
+            <h3 class="mt-6 text-xl font-semibold">Şu An</h3>
+            <ul class="now">
+              <li class="now-row"><span class="now-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.7 6.3 3 3L8 19H5v-3z"/><path d="m13 8 3 3"/></svg></span><span><b>Geliştiriyorum</b>Dizge: Sigorta Takip Sistemi&#39;nin Node.js / Express ve MySQL ile yeni sürümü</span></li>
+              <li class="now-row"><span class="now-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg></span><span><b>Konum</b>Eskişehir</span></li>
+            </ul>
           </article>
         </div>
       </section>
