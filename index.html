@@ -110,23 +110,28 @@
       nav[aria-label="Ana menü"] a { padding: 6px 4px 8px; white-space: nowrap; }
     }
 
-    /* Spider-Verse başlıklar: renk kayması + nokta deseni, hover'da glitch */
+    /* Başlıklar: renk kayması + nokta deseni, aralıklı kesilme */
     .h2 { position: relative; isolation: isolate; text-shadow: -2px 0 rgba(0,229,255,.55), 2px 0 rgba(255,47,180,.55); }
     .h2::before { content: ""; position: absolute; z-index: -1; left: -18px; top: -14px; width: 150px; height: 74px; pointer-events: none;
       background: radial-gradient(circle, rgba(225,29,46,.55) 1.3px, transparent 1.8px) 0 0 / 8px 8px;
       -webkit-mask: radial-gradient(ellipse at 20% 40%, #000 10%, transparent 70%); mask: radial-gradient(ellipse at 20% 40%, #000 10%, transparent 70%); }
     .logo { display: inline-block; text-shadow: -2px 0 rgba(0,229,255,.6), 2px 0 rgba(255,47,180,.6); animation: glitch .6s steps(2) .4s 1; }
     .logo:hover { animation: glitch .5s steps(2) infinite; }
-    .h2.reveal.in { animation: glitch .9s steps(2) .6s 1; }
-    .h2.reveal.in:hover { animation: glitch .9s steps(2) .6s 1, glitch-fare .6s steps(2) 1; }
+    /* README'deki gibi: yazı üç şeride bölünüp kayar. Başlık göz hizasındayken 6 saniyede bir, fareyle gelince hemen */
+    .dilim { position: relative; display: inline-block; }
+    .dilim > i { position: absolute; left: 0; top: 0; width: 100%; height: 100%; font-style: inherit; visibility: hidden; white-space: inherit; pointer-events: none; }
+    .dilim > i:nth-of-type(1) { clip-path: inset(-20% -30px 64% -30px); text-shadow: -3px 0 rgba(0,229,255,.9); }
+    .dilim > i:nth-of-type(2) { clip-path: inset(67% -30px -20% -30px); text-shadow: 3px 0 rgba(255,47,180,.9); }
+    .titre .dilim > b { animation: ara-orta 6s infinite; } .titre .dilim > i:nth-of-type(1) { animation: ara-ust 6s infinite; } .titre .dilim > i:nth-of-type(2) { animation: ara-alt 6s infinite; }
+    .h2:hover .dilim > b { animation: ara-orta 6s infinite, fare-orta .5s 1; } .h2:hover .dilim > i:nth-of-type(1) { animation: ara-ust 6s infinite, fare-ust .5s 1; } .h2:hover .dilim > i:nth-of-type(2) { animation: ara-alt 6s infinite, fare-alt .5s 1; }
+    .dilim > b { display: inline-block; font-weight: inherit; }
+    @keyframes ara-orta { 0%, 100% { clip-path: none; animation-timing-function: step-end; } 6% { clip-path: inset(36% -30px 33% -30px); animation-timing-function: step-end; } 12% { clip-path: none; animation-timing-function: step-end; } }
+    @keyframes ara-ust { 0%, 100% { visibility: hidden; animation-timing-function: step-end; } 6% { visibility: visible; left: 9px; animation-timing-function: step-end; } 9% { visibility: visible; left: -5px; animation-timing-function: step-end; } 12% { visibility: hidden; animation-timing-function: step-end; } }
+    @keyframes ara-alt { 0%, 100% { visibility: hidden; animation-timing-function: step-end; } 6% { visibility: visible; left: -8px; animation-timing-function: step-end; } 9% { visibility: visible; left: 6px; animation-timing-function: step-end; } 12% { visibility: hidden; animation-timing-function: step-end; } }
+    @keyframes fare-orta { 0%, 100% { clip-path: none; animation-timing-function: step-end; } 1% { clip-path: inset(36% -30px 33% -30px); animation-timing-function: step-end; } 90% { clip-path: none; animation-timing-function: step-end; } }
+    @keyframes fare-ust { 0%, 100% { visibility: hidden; animation-timing-function: step-end; } 1% { visibility: visible; left: 9px; animation-timing-function: step-end; } 45% { visibility: visible; left: -5px; animation-timing-function: step-end; } 90% { visibility: hidden; animation-timing-function: step-end; } }
+    @keyframes fare-alt { 0%, 100% { visibility: hidden; animation-timing-function: step-end; } 1% { visibility: visible; left: -8px; animation-timing-function: step-end; } 45% { visibility: visible; left: 6px; animation-timing-function: step-end; } 90% { visibility: hidden; animation-timing-function: step-end; } }
     @keyframes glitch {
-      0% { text-shadow: -2px 0 rgba(0,229,255,.55), 2px 0 rgba(255,47,180,.55); }
-      25% { text-shadow: -6px 1px rgba(0,229,255,.9), 5px -1px rgba(255,47,180,.9); transform: translateX(1px); }
-      50% { text-shadow: 4px 0 rgba(0,229,255,.9), -4px 0 rgba(255,47,180,.9); transform: translateX(-1px); }
-      75% { text-shadow: -3px -1px rgba(0,229,255,.8), 3px 1px rgba(255,47,180,.8); transform: none; }
-      100% { text-shadow: -2px 0 rgba(0,229,255,.55), 2px 0 rgba(255,47,180,.55); }
-    }
-    @keyframes glitch-fare {
       0% { text-shadow: -2px 0 rgba(0,229,255,.55), 2px 0 rgba(255,47,180,.55); }
       25% { text-shadow: -6px 1px rgba(0,229,255,.9), 5px -1px rgba(255,47,180,.9); transform: translateX(1px); }
       50% { text-shadow: 4px 0 rgba(0,229,255,.9), -4px 0 rgba(255,47,180,.9); transform: translateX(-1px); }
@@ -168,7 +173,7 @@
     #thread svg { pointer-events: auto; cursor: pointer; transition: transform .25s; }
     #thread svg:hover { transform: scale(1.25); }
 
-    @media (prefers-reduced-motion: reduce) { .reveal.in, .h2.reveal.in, .h2.reveal.in:hover, .logo, .logo:hover { animation: none; } .js .reveal:not(.in) { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { .reveal.in, .logo, .logo:hover { animation: none; } .h2 .dilim > * { animation: none !important; } .js .reveal:not(.in) { opacity: 1; } }
 
     /* Proje ızgarası: geniş kartlar tam satır, küçükler eşit boyda üçlü */
     .pgrid { display: grid; gap: 16px; }
@@ -902,6 +907,12 @@
       if (!('IntersectionObserver' in window)) { els.forEach(e => e.classList.add('in')); return; }
       const ro = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); ro.unobserve(e.target); } }), { threshold: .12, rootMargin: '0px 0px -40px 0px' });
       els.forEach(e => ro.observe(e));
+      const to = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('titre', e.isIntersecting)), { threshold: .5, rootMargin: '0px 0px -28% 0px' });
+      document.querySelectorAll('.h2').forEach(h => {
+        const d = Object.assign(document.createElement('span'), { className: 'dilim' });
+        ['b', 'i', 'i'].forEach((t, i) => { const e = document.createElement(t); e.textContent = h.textContent; if (i) e.setAttribute('aria-hidden', 'true'); d.append(e); });
+        h.replaceChildren(d); to.observe(h);
+      });
     })();
 
     // sarkan örümceğe tıkla: ip yukarı çekilir, sayfa başa döner
