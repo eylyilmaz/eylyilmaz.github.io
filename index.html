@@ -216,19 +216,19 @@
     .node h4 { font-weight: 600; font-size: 17px; color: #fff; }
     .node .k { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: #e11d2e; font-weight: 600; }
     .node p { margin-top: 6px; font-size: 14px; line-height: 1.55; color: #9ea3c0; }
-    .wire { position: relative; justify-self: center; width: 2px; height: 54px; background: repeating-linear-gradient(180deg, rgba(255,255,255,.28) 0 5px, transparent 5px 10px); }
-    .wire::after { content: ""; position: absolute; left: 50%; width: 8px; height: 8px; margin-left: -4px; border-radius: 50%; background: #e11d2e; box-shadow: 0 0 12px #e11d2e; animation: pkt-v 2.2s linear infinite; }
-    .wire.rev::after { animation-direction: reverse; background: #fff; box-shadow: 0 0 10px #fff; }
+    .wire { position: relative; justify-self: center; width: 2px; height: 54px; background: rgba(255,255,255,.26); }
+    .wire::after { content: ""; position: absolute; left: 50%; width: 20px; height: 20px; margin-left: -10px; rotate: 180deg; background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%202%2024%2021%22%20fill%3D%22%23ff3445%22%20stroke%3D%22%23ff3445%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%3E%3Cellipse%20cx%3D%2212%22%20cy%3D%2214%22%20rx%3D%224%22%20ry%3D%225%22%20stroke%3D%22none%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%228%22%20r%3D%222.6%22%20stroke%3D%22none%22%2F%3E%3Cpath%20fill%3D%22none%22%20d%3D%22M8%2012%203%208M8%2014%202%2014M8.5%2016.5%204%2021M16%2012l5-4M16%2014l6%200M15.5%2016.5%2020%2021%22%2F%3E%3C%2Fsvg%3E") center / contain no-repeat; filter: drop-shadow(0 0 3px rgba(225,29,46,.6)); animation: pkt-v 2.2s linear infinite; }
+    .wire.rev::after { animation-direction: reverse; rotate: 0deg; background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%202%2024%2021%22%20fill%3D%22%23fff%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%3E%3Cellipse%20cx%3D%2212%22%20cy%3D%2214%22%20rx%3D%224%22%20ry%3D%225%22%20stroke%3D%22none%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%228%22%20r%3D%222.6%22%20stroke%3D%22none%22%2F%3E%3Cpath%20fill%3D%22none%22%20d%3D%22M8%2012%203%208M8%2014%202%2014M8.5%2016.5%204%2021M16%2012l5-4M16%2014l6%200M15.5%2016.5%2020%2021%22%2F%3E%3C%2Fsvg%3E") center / contain no-repeat; filter: drop-shadow(0 0 5px rgba(255,255,255,.7)); }
     .wire em { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); white-space: nowrap; font-style: normal; font-size: 11px; color: #9ea3c0; letter-spacing: .04em; }
     .branch { position: relative; }
     .branch-row { position: relative; }
-    @keyframes pkt-v { from { top: -4px; } to { top: calc(100% - 4px); } }
-    @keyframes pkt-h { from { left: -4px; } to { left: calc(100% - 4px); } }
+    @keyframes pkt-v { from { top: 0; } to { top: calc(100% - 20px); } }
+    @keyframes pkt-h { from { left: 9px; } to { left: calc(100% - 11px); } }
     /* Dar ekran: API altından çatallanır, TiDB ve TMDB yan yana */
     @media (max-width: 1023.98px) {
       .branch { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding-top: 26px; }
-      .branch::after { content: ""; position: absolute; left: 50%; top: 0; width: 2px; height: 26px; margin-left: -1px; background: repeating-linear-gradient(180deg, rgba(255,255,255,.28) 0 5px, transparent 5px 10px); }
-      .branch::before { content: ""; position: absolute; top: 26px; left: calc(25% - 3px); right: calc(25% - 3px); height: 2px; background: repeating-linear-gradient(90deg, rgba(255,255,255,.28) 0 5px, transparent 5px 10px); }
+      .branch::after { content: ""; position: absolute; left: 50%; top: 0; width: 2px; height: 26px; margin-left: -1px; background: rgba(255,255,255,.26); }
+      .branch::before { content: ""; position: absolute; top: 26px; left: calc(25% - 3px); right: calc(25% - 3px); height: 2px; background: rgba(255,255,255,.26); }
       .branch-row { display: flex; flex-direction: column; align-items: stretch; }
       .branch-row > .wire { align-self: center; height: 40px; }
       .branch-row > .node { flex: 1; }
@@ -237,14 +237,15 @@
     @media (min-width: 1024px) {
       .flow { grid-template-columns: 1fr 96px 1fr 120px 1fr; align-items: center; }
       .flow > .wire { align-self: center; }
-      .flow > .wire, .branch-row > .wire { width: 100%; height: 2px; background: repeating-linear-gradient(90deg, rgba(255,255,255,.28) 0 5px, transparent 5px 10px); }
-      .wire::after { top: 50% !important; margin: -4px 0 0; animation-name: pkt-h; }
+      .flow > .wire, .branch-row > .wire { width: 100%; height: 2px; background: rgba(255,255,255,.26); }
+      .wire::after { top: 50% !important; margin: -10px 0 0 -10px; rotate: 90deg; animation-name: pkt-h; }
+      .wire.rev::after { rotate: -90deg; }
       .wire em { left: 50%; top: -22px; transform: translateX(-50%); }
       .branch { grid-column: 4 / 6; display: grid; gap: 12px; }
-      .branch::after { content: ""; position: absolute; left: 0; top: 50%; width: 24px; height: 2px; margin-top: -1px; background: repeating-linear-gradient(90deg, rgba(255,255,255,.28) 0 5px, transparent 5px 10px); }
+      .branch::after { content: ""; position: absolute; left: 0; top: 50%; width: 24px; height: 2px; margin-top: -1px; background: rgba(255,255,255,.26); }
       .branch-row { display: grid; grid-template-columns: 120px 1fr; align-items: center; }
       .branch-row > .wire { margin-left: 24px; width: calc(100% - 24px); }
-      .branch-row::before { content: ""; position: absolute; left: 23px; width: 2px; background: repeating-linear-gradient(180deg, rgba(255,255,255,.28) 0 5px, transparent 5px 10px); }
+      .branch-row::before { content: ""; position: absolute; left: 23px; width: 2px; background: rgba(255,255,255,.26); }
       .branch-row:first-child::before { top: 50%; bottom: -6px; }
       .branch-row:last-child::before { top: -6px; bottom: 50%; }
     }
@@ -574,6 +575,7 @@
 
       <!-- Nasıl çalışıyor: Dizge ve Vizyon v2 -->
       <section id="mimari" class="scroll-mt-6 py-20">
+        <p class="cap">Maskenin ardında…</p>
         <h2 class="h2 text-4xl sm:text-5xl">Nasıl Çalışıyor?</h2>
         <h3 class="flow-name mt-9">Dizge</h3>
         <p class="mt-3 max-w-2xl text-mist">Hesap açmadan denersen veriler yalnızca tarayıcında kalır; hesabınla girince çalışma alanın sunucu üzerinden veritabanına kaydedilir.</p>
