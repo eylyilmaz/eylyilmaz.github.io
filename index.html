@@ -154,6 +154,26 @@
     .split-rev { display: grid; gap: 28px; }
     @media (min-width: 1024px) { .split-rev { grid-template-columns: 1fr 1.05fr; align-items: center; } }
 
+    /* Çizgi roman: anlatıcı kutucuğu ve projelerde sayı numarası */
+    .cap { width: fit-content; margin-bottom: 20px; padding: 5px 12px; background: #ffd84a; color: #06070e; font-size: 12.5px; font-weight: 600; letter-spacing: .02em; rotate: -1.5deg; box-shadow: 3px 3px 0 #e11d2e; }
+    .pgrid { counter-reset: sayi; }
+    .pgrid > .card { counter-increment: sayi; }
+    .pgrid > .card .h-11.w-11 { position: relative; }
+    .pgrid > .card .h-11.w-11::after { content: "Sayı #" counter(sayi); position: absolute; left: calc(100% + 12px); white-space: nowrap; font-family: Anton, Impact, sans-serif; font-size: 14px; letter-spacing: .05em; text-transform: uppercase; color: #9ea3c0; }
+
+    @media (max-width: 385px) { .pgrid > .card .h-11.w-11::after { content: none; } }
+
+    /* Sayfa sonu: gece şehri */
+    .city { margin-top: 24px; overflow: hidden; }
+    .city-say { display: flex; flex-direction: column; align-items: center; padding: 0 24px; text-align: center; }
+    .city-q { font-family: Anton, Impact, sans-serif; font-size: clamp(24px, 4vw, 38px); line-height: 1.25; text-transform: uppercase; color: #fff; text-shadow: 2px 2px 0 #e11d2e; }
+    .city-q span { color: #ff4a58; text-shadow: 2px 2px 0 #14205a; }
+    .city svg { display: block; width: 100%; height: clamp(230px, 24vw, 360px); }
+    .city footer { padding: 14px 24px; background: #070914; border-top: 1px solid #1d2140; text-align: center; font-size: 13px; color: #9ea3c0; }
+    .city-spider { transform-origin: 700px 0; animation: salla 5s ease-in-out infinite; }
+    @keyframes salla { 0%, 100% { transform: rotate(-5deg); } 50% { transform: rotate(5deg); } }
+    @media (prefers-reduced-motion: reduce) { .city-spider { animation: none; } }
+
     /* Sayaç şeridi */
     .stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
     @media (min-width: 768px) { .stats { grid-template-columns: repeat(4, 1fr); } }
@@ -390,6 +410,7 @@
 
       <!-- Hakkımda -->
       <section id="hakkimda" class="scroll-mt-6 py-20">
+        <p class="cap">Hikâye burada başlıyor…</p>
         <h2 class="h2 text-4xl sm:text-5xl">Hakkımda</h2>
         <p class="mt-8 max-w-2xl text-lg leading-relaxed text-mist">
           Anadolu Üniversitesi <span class="text-white">Arka-Yüz Yazılım Geliştirme</span> öğrencisiyim. Kodlamaya üniversitede sıfırdan başladım; bugün Node.js ve C# / ASP.NET Core ile sunucu tarafında, MySQL ile veritabanında projeler geliştirip yayına alıyorum.
@@ -432,6 +453,7 @@
 
       <!-- Projeler -->
       <section id="projeler" class="scroll-mt-6 py-20">
+        <p class="cap">Bu sırada Eskişehir’de…</p>
         <h2 class="h2 text-4xl sm:text-5xl">Projelerim</h2>
         <div class="pgrid mt-9">
 
@@ -632,7 +654,26 @@
       </section>
     </main>
 
-    <footer class="border-t border-edge py-8 text-sm text-mist">© <span id="year">2026</span> Eylül Yılmaz</footer>
+  </div>
+
+  <!-- Sayfa sonu: gece New York'u -->
+  <div class="city relative z-10">
+    <div class="city-say">
+      <p class="cap">Devam edecek…</p>
+      <p class="city-q">Büyük güç, büyük <span lang="en">commit</span>’ler getirir.</p>
+    </div>
+    <svg viewBox="0 0 1440 340" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <defs><linearGradient id="gece" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e11d2e" stop-opacity="0"/><stop offset="1" stop-color="#e11d2e" stop-opacity=".28"/></linearGradient></defs>
+      <rect width="1440" height="340" fill="url(#gece)"/>
+      <path d="M-10 340V149h46V340zM38 340V170h58V340zM101 340V168h65V340zM173 340V175h78V340zM257 340V224h95V340zM355 340V174h88V340zM443 340V199h87V340zM539 340V237h94V340zM638 340V175h101V340zM745 340V150h80V340zM834 340V214h68V340zM910 340V234h65V340zM977 340V218h71V340zM1057 340V170h79V340zM1144 340V220h49V340zM1198 340V204h76V340zM1275 340V244h100V340zM1378 340V177h66V340z" fill="#0d1230"/>
+      <path d="M549,214L458 178M549,214L458 250M549,214L500 300M549,214L600 300M549,214L640 240M549,214L640 168M549,214L549 150M524,204Q526,214 524,224Q531,229 535,238Q549,236 563,238Q567,228 574,221Q572,211 574,201Q560,200 549,196Q538,201 524,204M502,195Q506,214 502,233Q516,243 524,259Q549,254 576,259Q582,240 596,228Q592,209 596,190Q570,188 549,181Q528,191 502,195M480,187Q487,214 480,241Q501,256 512,279Q550,273 588,279Q598,252 618,234Q611,207 618,179Q580,176 549,165Q518,180 480,187" fill="none" stroke="#fff" stroke-opacity=".38"/>
+      <path d="M-10 342V190h96V342M96 342V135h74V342M180 342V212h110V342M300 342V108h84V342M394 342V175h64V342M640 342V150h92V342M742 342V200h78V342M830 342V48h96V342M936 342V164h82V342M1028 342V218h104V342M1142 342V126h76V342M1228 342V190h94V342M1332 342V144h120V342M121 135v-14h24v14M133 121v-26M248 212v-10M268 212v-10M245 202v-16h26v16zM244 186l14 -9l14 9zM433 175v-10M453 175v-10M430 165v-16h26v16zM429 149l14 -9l14 9zM697 150v-10M717 150v-10M694 140v-16h26v16zM693 124l14 -9l14 9zM844 48v-18h68v18M858 30v-14h40v14M878 16v-20M1092 218v-10M1112 218v-10M1089 208v-16h26v16zM1088 192l14 -9l14 9zM1168 126v-14h24v14M1180 112v-26M1406 144v-10M1426 144v-10M1403 134v-16h26v16zM1402 118l14 -9l14 9z" fill="#070914" stroke="#2a3060" stroke-width="1.5" stroke-linejoin="round"/>
+      <path d="M123 205h5v7h-5zM108 223h5v7h-5zM123 277h5v7h-5zM123 295h5v7h-5zM222 246h5v7h-5zM222 264h5v7h-5zM312 232h5v7h-5zM312 304h5v7h-5zM327 322h5v7h-5zM436 191h5v7h-5zM697 202h5v7h-5zM712 202h5v7h-5zM857 82h5v7h-5zM902 82h5v7h-5zM902 118h5v7h-5zM902 172h5v7h-5zM948 180h5v7h-5zM948 216h5v7h-5zM1115 234h5v7h-5zM1070 252h5v7h-5zM1070 270h5v7h-5zM1055 288h5v7h-5zM1199 196h5v7h-5zM1184 214h5v7h-5zM1404 178h5v7h-5zM1434 214h5v7h-5zM1419 232h5v7h-5zM1359 268h5v7h-5zM1344 304h5v7h-5z" fill="#e11d2e"/><path d="M2 314h5v7h-5zM47 314h5v7h-5zM153 205h5v7h-5zM237 228h5v7h-5zM327 268h5v7h-5zM357 322h5v7h-5zM421 191h5v7h-5zM436 281h5v7h-5zM712 166h5v7h-5zM652 202h5v7h-5zM667 220h5v7h-5zM712 310h5v7h-5zM842 226h5v7h-5zM872 298h5v7h-5zM887 298h5v7h-5zM993 198h5v7h-5zM963 216h5v7h-5zM963 288h5v7h-5zM963 324h5v7h-5zM978 324h5v7h-5zM1100 234h5v7h-5zM1255 260h5v7h-5zM1300 260h5v7h-5zM1285 278h5v7h-5zM1404 304h5v7h-5zM1389 322h5v7h-5z" fill="#4a6dff"/><path d="M17 206h5v7h-5zM47 296h5v7h-5zM32 314h5v7h-5zM138 151h5v7h-5zM123 169h5v7h-5zM153 259h5v7h-5zM237 246h5v7h-5zM267 246h5v7h-5zM312 160h5v7h-5zM312 196h5v7h-5zM342 322h5v7h-5zM406 191h5v7h-5zM406 227h5v7h-5zM406 317h5v7h-5zM652 166h5v7h-5zM769 252h5v7h-5zM887 64h5v7h-5zM872 82h5v7h-5zM872 118h5v7h-5zM887 136h5v7h-5zM887 172h5v7h-5zM857 244h5v7h-5zM887 280h5v7h-5zM902 280h5v7h-5zM993 180h5v7h-5zM948 324h5v7h-5zM1085 234h5v7h-5zM1154 178h5v7h-5zM1300 206h5v7h-5zM1255 224h5v7h-5zM1300 242h5v7h-5zM1240 260h5v7h-5zM1270 296h5v7h-5zM1389 160h5v7h-5zM1419 178h5v7h-5z" fill="#fff" fill-opacity=".55"/>
+      <g class="city-spider"><path d="M700 0V74" stroke="#fff" stroke-opacity=".6"/>
+        <g transform="translate(685 98) scale(1.25 -1.25)" fill="#e11d2e" stroke="#e11d2e" stroke-width="1.5" stroke-linecap="round"><ellipse cx="12" cy="14" rx="4" ry="5" stroke="none"/><circle cx="12" cy="8" r="2.6" stroke="none"/><path fill="none" d="M8 12 3 8M8 14 2 14M8.5 16.5 4 21M16 12l5-4M16 14l6 0M15.5 16.5 20 21"/></g>
+      </g>
+    </svg>
+    <footer>© <span id="year">2026</span> Eylül Yılmaz</footer>
   </div>
 
   <script>
