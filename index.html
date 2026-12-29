@@ -47,6 +47,17 @@
     .proj-shot img { transition: transform .5s cubic-bezier(.2,.7,.2,1); }
     .card:hover .proj-shot img { transform: scale(1.035); }
     .proj-shot { box-shadow: 0 20px 50px -30px rgba(225,29,46,.55); }
+    /* Ekran görüntüsünü köşelerinden tutan ağlar */
+    .proj-shot { position: relative; }
+    .proj-shot::before, .proj-shot::after { content: ""; position: absolute; z-index: 1; width: clamp(36px, 13%, 58px); aspect-ratio: 1; pointer-events: none; opacity: .6; background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.3%22%3E%3Cpath%20d%3D%22M0%200H98M0%200L92%2034M0%200L70%2070M0%200L34%2092M0%200V98%22%2F%3E%3Cpath%20d%3D%22M28%200Q25%206%2026%2010Q21%2014%2020%2020Q14%2021%2010%2026Q6%2025%200%2028M56%200Q50%2011%2052%2019Q42%2030%2040%2040Q30%2042%2019%2052Q11%2050%200%2056M86%200Q78%2017%2080%2030Q65%2046%2061%2061Q46%2065%2030%2080Q17%2078%200%2086%22%2F%3E%3C%2Fsvg%3E") 0 0 / 100% 100% no-repeat; filter: drop-shadow(0 0 2px rgba(0,0,0,.8)); transition: opacity .3s; }
+    .proj-shot::before { left: 0; bottom: 0; rotate: -90deg; }
+    .proj-shot::after { right: 0; bottom: 0; rotate: 180deg; }
+    .card:hover .proj-shot::before, .card:hover .proj-shot::after { opacity: .95; }
+
+    /* "Öne çıkan": çizgi roman patlaması */
+    .boom { display: inline-block; rotate: -6deg; margin: -12px -8px -12px 0; filter: drop-shadow(2px 2px 0 #14205a); }
+    .boom > span { display: block; padding: 17px 22px; background: #e11d2e; color: #fff; font-family: Anton, Impact, sans-serif; font-size: 14px; line-height: 1; letter-spacing: .03em; text-transform: uppercase; white-space: nowrap; clip-path: polygon(50.0% 0.0%, 56.4% 13.6%, 65.9% 6.3%, 68.5% 18.0%, 82.1% 11.7%, 78.3% 26.2%, 90.3% 26.8%, 84.8% 37.3%, 99.2% 41.3%, 87.0% 50.0%, 95.8% 58.1%, 84.8% 62.7%, 93.3% 75.0%, 78.3% 73.8%, 79.9% 85.6%, 68.5% 82.0%, 67.1% 97.0%, 56.4% 86.4%, 50.0% 96.5%, 43.6% 86.4%, 32.9% 97.0%, 31.5% 82.0%, 20.1% 85.6%, 21.7% 73.8%, 6.7% 75.0%, 15.2% 62.7%, 4.2% 58.1%, 13.0% 50.0%, 0.8% 41.3%, 15.2% 37.3%, 9.7% 26.7%, 21.7% 26.2%, 17.9% 11.7%, 31.5% 18.0%, 34.1% 6.3%, 43.6% 13.6%); }
+
     .tag { border: 1px solid #1d2140; transition: border-color .3s, background-color .3s, color .3s; }
     .card:hover .tag { border-color: #2b50d9; background: rgba(43,80,217,.12); color: #fff; }
 
@@ -465,7 +476,7 @@
                 <div class="flex h-11 w-11 items-center justify-center rounded-xl border border-web/50 text-web">
                   <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="m9 14 2 2 4-4"/></svg>
                 </div>
-                <span class="flex flex-wrap items-center gap-2"><span class="pbadge live"><i></i>Yayında</span><span class="rounded-full border border-web/60 px-3 py-1 text-xs font-medium text-white"><span class="mr-1.5 inline-block h-1.5 w-1.5 rounded-full bg-web align-middle"></span>Öne çıkan</span></span>
+                <span class="flex flex-wrap items-center gap-2"><span class="pbadge live"><i></i>Yayında</span><span class="boom"><span>Öne çıkan</span></span></span>
               </div>
               <h3 class="proj-name mt-6"><span class="flow-name">Dizge</span> <small>Takip &amp; Tahsilat</small></h3>
               <p class="mt-3 max-w-3xl leading-relaxed text-mist">Kayıt, takip ve tahsilat için esnek bir çalışma alanı. C# ile yazdığım Sigorta Takip Sistemi'nin Node.js (Express) ile baştan yazılmış yeni sürümü: 9 hazır şablon, tablo, takvim ve kanban görünümleri, taksit takibi, Excel / CSV aktarma. MySQL uyumlu TiDB Cloud veritabanıyla Render üzerinde yayında.</p>
