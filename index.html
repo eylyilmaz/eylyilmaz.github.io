@@ -87,11 +87,11 @@
 
     /* Arka plan: merkezi tam köşede duran iki sabit ağ */
     .koseler { position: absolute; inset: 0; overflow: hidden; }
-    .kose { position: absolute; transition: opacity .6s; }
+    .kose { position: absolute; }
     .kose-sag { width: 560px; height: 560px; right: -280px; top: -280px; opacity: .55; }
     .kose-sol { width: 700px; height: 700px; left: -350px; bottom: -350px; opacity: .5; }
     @media (max-width: 640px) { .kose-sag { width: 320px; height: 320px; right: -160px; top: -160px; opacity: .45; } .kose-sol { width: 380px; height: 380px; left: -190px; bottom: -190px; opacity: .4; } }
-    .sehirde .kose-sol { opacity: 0; }
+    .kose-sol > g { opacity: var(--sol, 1); transition: opacity .5s ease-out; }
 
     /* Fareyi takip eden ağ */
     #webcanvas { opacity: .55; position: fixed; inset: 0; z-index: 1; pointer-events: none; }
@@ -765,9 +765,9 @@
     }), { threshold: .3 });
     document.querySelectorAll('.stat b[data-count]').forEach(b => io.observe(b));
 
-    // Şehir görününce soldaki köşe ağı söner, iki ağ üst üste binmez
-    new IntersectionObserver(([e]) => document.documentElement.classList.toggle('sehirde', e.isIntersecting), { rootMargin: '0px 0px -120px 0px' })
-      .observe(document.querySelector('.city svg'));
+    // Şehir göründükçe soldaki köşe ağı yavaşça solar, yukarı çıktıkça geri açılır
+    new IntersectionObserver(es => { const e = es[es.length - 1]; document.querySelector('.kose-sol').style.setProperty('--sol', (1 - e.intersectionRect.height / e.boundingClientRect.height).toFixed(2)); },
+      { threshold: Array.from({ length: 21 }, (_, i) => i / 20) }).observe(document.querySelector('.city svg'));
 
     // GitHub katkısı: profil README'sindeki günlük güncellenen trace.svg'den okunur
     fetch('https://raw.githubusercontent.com/eylyilmaz/eylyilmaz/main/assets/trace.svg')
