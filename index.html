@@ -199,7 +199,16 @@
     .pen { animation: pen 9s steps(1) infinite; } .pen2 { animation-duration: 13s; animation-delay: -5s; }
     @keyframes pen { 0%, 100% { opacity: 1; } 55% { opacity: .12; } 80% { opacity: 1; } }
     @media (prefers-reduced-motion: reduce) { .pen { animation: none; } }
-    .ekran { filter: drop-shadow(0 0 4px #35d6ff); }
+    .zz { opacity: 0; transform-box: fill-box; transform-origin: center; animation: zz 6s linear infinite; }
+    .zz:nth-child(2) { animation-delay: -2s; } .zz:nth-child(3) { animation-delay: -4s; }
+    @keyframes zz { 0% { opacity: 0; transform: translate(0, 0) scale(.6); } 20% { opacity: .9; } 65% { opacity: .7; } 100% { opacity: 0; transform: translate(14px, -30px) scale(1.25); } }
+    @media (prefers-reduced-motion: reduce) { .zz { animation: none; } .zz:nth-child(1) { opacity: .8; } .zz:nth-child(2) { opacity: .8; transform: translate(7px, -12px); } }
+    .ekran { filter: drop-shadow(0 0 4px #35d6ff); animation: ekran 5s steps(1) infinite; }
+    @keyframes ekran { 0%, 100% { opacity: 1; } 30% { opacity: .82; } 36% { opacity: 1; } 71% { opacity: .88; } 75% { opacity: 1; } }
+    /* yazar, biraz durup düşünür, yine yazar */
+    .kol { transform-origin: 2px -14px; animation: kol 3.6s ease-in-out infinite; }
+    @keyframes kol { 0%, 10%, 20%, 30%, 40%, 50%, 60%, 100% { transform: rotate(0); } 5%, 25%, 45% { transform: rotate(13deg); } 15%, 35%, 55% { transform: rotate(8deg); } }
+    @media (prefers-reduced-motion: reduce) { .ekran, .kol { animation: none; } }
     .kayan { opacity: 0; animation: kayan 11s linear 2s infinite; }
     @keyframes kayan { 0% { opacity: 0; transform: translate(1300px, -10px); } 3% { opacity: 1; } 12% { opacity: 1; } 16%, 100% { opacity: 0; transform: translate(800px, 115px); } }
     @media (prefers-reduced-motion: reduce) { .kayan { animation: none; } }
@@ -701,10 +710,10 @@
       <g class="tabela"><path d="M756 200V188M806 200V188" stroke="#39417a" stroke-width="2"/><rect x="742" y="168" width="78" height="20" rx="3" fill="#0b0f22" stroke="#e11d2e" stroke-width="1.5"/><text x="781" y="181" text-anchor="middle" font-family="Consolas, Menlo, monospace" font-size="8.6" font-weight="700" fill="#7df0d8">localhost:3000</text></g>
       <g fill="none" stroke="#6f8bff" stroke-opacity=".5" stroke-linecap="round"><path d="M458 182Q549 212 640 166M458 318Q549 284 640 326M552 238L640.0 238.0M552 238L640.2 288.3M552 238L624.2 319.4M552 238L563.5 304.3M552 238L541.9 303.0M552 238L497.0 307.0M552 238L457.9 275.5M552 238L457.9 242.9M552 238L457.9 186.5M552 238L510.6 192.9M552 238L541.8 193.4M552 238L566.4 190.6M552 238L589.5 185.5M552 238L640.1 201.1"/><path d="M562.1 238.0Q560.8 240.3 560.8 243.0Q559.0 243.7 558.7 245.5Q555.7 245.7 553.5 246.7Q552.1 245.9 550.7 246.5Q548.6 245.7 545.7 245.9Q544.7 243.4 542.6 241.7Q543.1 239.9 541.9 238.5Q543.2 236.0 543.2 233.2Q545.6 233.0 546.5 232.1Q549.1 232.4 550.7 232.1Q552.2 232.4 553.9 231.8Q555.0 231.9 556.9 231.1Q558.5 232.8 561.3 234.1Q560.9 236.2 562.1 238.0M572.2 238.0Q569.5 242.7 569.5 248.0Q566.1 249.4 565.4 253.1Q559.4 253.3 555.0 255.4Q552.1 253.8 549.3 255.1Q545.2 253.4 539.4 253.8Q537.4 248.8 533.3 245.5Q534.3 241.9 531.9 239.1Q534.3 234.0 534.3 228.3Q539.1 227.9 541.1 226.1Q546.1 226.8 549.3 226.3Q552.4 226.7 555.8 225.5Q558.0 225.9 561.9 224.2Q565.1 227.6 570.6 230.2Q569.8 234.4 572.2 238.0M583.0 238.0Q578.9 245.1 578.9 253.3Q573.6 255.6 572.5 261.2Q563.4 261.6 556.7 264.8Q552.2 262.2 547.9 264.3Q541.6 261.7 532.7 262.2Q529.6 254.6 523.2 249.5Q524.8 244.0 521.1 239.6Q524.8 231.8 524.8 223.1Q532.3 222.5 535.3 219.8Q542.9 220.8 547.9 220.0Q552.6 220.7 557.8 218.9Q561.2 219.4 567.2 216.8Q572.1 222.0 580.6 226.0Q579.3 232.5 583.0 238.0M595.2 238.0Q589.6 248.0 589.5 259.4Q582.2 262.5 580.7 270.3Q567.8 270.9 558.5 275.4Q552.3 271.8 546.3 274.6Q537.5 271.1 525.1 271.8Q520.8 261.2 511.9 254.0Q514.0 246.3 508.9 240.3Q514.1 229.3 514.1 217.2Q524.5 216.4 528.6 212.6Q539.4 214.0 546.3 212.8Q552.8 213.8 560.1 211.3Q564.8 212.0 573.2 208.4Q580.0 215.7 591.8 221.3Q590.1 230.3 595.2 238.0M608.9 238.0Q601.5 251.1 601.4 266.2Q591.7 270.3 589.7 280.6Q572.9 281.3 560.5 287.2Q552.4 282.4 544.5 286.2Q532.9 281.6 516.5 282.5Q510.9 268.5 499.2 259.0Q502.0 249.0 495.2 241.0Q502.1 226.6 502.1 210.7Q515.7 209.6 521.2 204.5Q535.4 206.3 544.4 204.9Q553.1 206.2 562.7 202.8Q568.8 203.8 579.9 199.0Q588.9 208.6 604.5 216.0Q602.2 227.9 608.9 238.0M624.0 238.0Q614.6 254.6 614.5 273.7Q602.3 278.8 599.8 291.9Q578.4 292.8 562.8 300.3Q552.5 294.3 542.5 299.1Q527.8 293.1 507.1 294.3Q500.0 276.6 485.1 264.6Q488.7 251.9 480.1 241.8Q488.8 223.6 488.9 203.4Q506.1 202.0 513.1 195.6Q531.0 197.9 542.4 196.1Q553.4 197.7 565.5 193.5Q573.3 194.7 587.3 188.7Q598.7 200.8 618.4 210.2Q615.5 225.2 624.0 238.0" stroke-width=".8"/></g>
       <!-- Çatıda kod yazan biri -->
-      <g transform="translate(648 150) scale(1.25)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <g transform="translate(651 149) scale(1.6)" fill="none" stroke-linecap="round" stroke-linejoin="round">
         <path d="M3 -3L-8 -3L-9 9" stroke="#8a92b3" stroke-width="4"/><path d="M4 -4Q6 -12 2 -16" stroke="#4a6dff" stroke-width="9"/>
         <circle cx="0" cy="-22" r="5.4" fill="#4a6dff"/><ellipse cx="-2.2" cy="-21.6" rx="3" ry="3.6" fill="#ffd9b8"/>
-        <path d="M2 -14L-5 -8" stroke="#8fa6ff" stroke-width="3"/><path class="ekran" d="M-4 -6.5H-12L-15 -14" stroke="#dffaff" stroke-width="1.8"/>
+        <path class="kol" d="M2 -14L-5 -8" stroke="#8fa6ff" stroke-width="3"/><path class="ekran" d="M-4 -6.5H-12L-15 -14" stroke="#dffaff" stroke-width="1.8"/>
       </g>
       <!-- Çatıda uyuyan kedi -->
       <g transform="translate(996 159) scale(1.2)" fill="#ff9f43">
@@ -713,7 +722,7 @@
         <path d="M-17.5 -8L-17.8 -14L-13.6 -10.700zM-8.6 -8.300L-7.6 -14L-12 -10.900z"/><ellipse cx="-13" cy="-5" rx="6" ry="5.2"/>
         <path d="M-16.9 -5Q-15.6 -3.6 -14.3 -5M-11.7 -5Q-10.4 -3.6 -9.1 -5" fill="none" stroke="#07080f" stroke-width=".9" stroke-linecap="round"/><path d="M-13.7 -2.900h1.400l-.7 .8z" fill="#07080f"/>
       </g>
-      <g fill="#9ea3c0" font-family="Anton, Impact, sans-serif"><text x="979" y="137" font-size="9">z</text><text x="986" y="126" font-size="12">z</text></g>
+      <g fill="#9ea3c0" font-family="Anton, Impact, sans-serif"><text class="zz" x="978" y="140" font-size="11">z</text><text class="zz" x="978" y="140" font-size="11">z</text><text class="zz" x="978" y="140" font-size="11">z</text></g>
     </svg>
     <footer>© <span id="year">2026</span> Eylül Yılmaz</footer>
   </div>
