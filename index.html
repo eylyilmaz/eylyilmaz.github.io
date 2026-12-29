@@ -47,13 +47,6 @@
     .proj-shot img { transition: transform .5s cubic-bezier(.2,.7,.2,1); }
     .card:hover .proj-shot img { transform: scale(1.035); }
     .proj-shot { box-shadow: 0 20px 50px -30px rgba(225,29,46,.55); }
-    /* Ekran görüntüsünü köşelerinden tutan ağlar */
-    .proj-shot { position: relative; }
-    .proj-shot::before, .proj-shot::after { content: ""; position: absolute; z-index: 1; width: clamp(36px, 13%, 58px); aspect-ratio: 1; pointer-events: none; opacity: .6; background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.3%22%3E%3Cpath%20d%3D%22M0%200H98M0%200L92%2034M0%200L70%2070M0%200L34%2092M0%200V98%22%2F%3E%3Cpath%20d%3D%22M28%200Q25%206%2026%2010Q21%2014%2020%2020Q14%2021%2010%2026Q6%2025%200%2028M56%200Q50%2011%2052%2019Q42%2030%2040%2040Q30%2042%2019%2052Q11%2050%200%2056M86%200Q78%2017%2080%2030Q65%2046%2061%2061Q46%2065%2030%2080Q17%2078%200%2086%22%2F%3E%3C%2Fsvg%3E") 0 0 / 100% 100% no-repeat; filter: drop-shadow(0 0 2px rgba(0,0,0,.8)); transition: opacity .3s; }
-    .proj-shot::before { left: 0; bottom: 0; rotate: -90deg; }
-    .proj-shot::after { right: 0; bottom: 0; rotate: 180deg; }
-    .card:hover .proj-shot::before, .card:hover .proj-shot::after { opacity: .95; }
-
     /* "Öne çıkan": çizgi roman patlaması */
     .boom { display: inline-block; rotate: -6deg; margin: -12px -8px -12px 0; filter: drop-shadow(2px 2px 0 #14205a); }
     .boom > span { display: block; padding: 17px 22px; background: #e11d2e; color: #fff; font-family: Anton, Impact, sans-serif; font-size: 14px; line-height: 1; letter-spacing: .03em; text-transform: uppercase; white-space: nowrap; clip-path: polygon(50.0% 0.0%, 56.4% 13.6%, 65.9% 6.3%, 68.5% 18.0%, 82.1% 11.7%, 78.3% 26.2%, 90.3% 26.8%, 84.8% 37.3%, 99.2% 41.3%, 87.0% 50.0%, 95.8% 58.1%, 84.8% 62.7%, 93.3% 75.0%, 78.3% 73.8%, 79.9% 85.6%, 68.5% 82.0%, 67.1% 97.0%, 56.4% 86.4%, 50.0% 96.5%, 43.6% 86.4%, 32.9% 97.0%, 31.5% 82.0%, 20.1% 85.6%, 21.7% 73.8%, 6.7% 75.0%, 15.2% 62.7%, 4.2% 58.1%, 13.0% 50.0%, 0.8% 41.3%, 15.2% 37.3%, 9.7% 26.7%, 21.7% 26.2%, 17.9% 11.7%, 31.5% 18.0%, 34.1% 6.3%, 43.6% 13.6%); }
@@ -181,9 +174,6 @@
     .city-q span { color: #ff4a58; text-shadow: 2px 2px 0 #14205a; }
     .city svg { display: block; width: 100%; height: clamp(230px, 24vw, 360px); }
     .city footer { padding: 14px 24px; background: #070914; border-top: 1px solid #1d2140; text-align: center; font-size: 13px; color: #9ea3c0; }
-    .city-spider { transform-origin: 775px 83px; animation: salla 5s ease-in-out infinite; }
-    @keyframes salla { 0%, 100% { transform: rotate(-5deg); } 50% { transform: rotate(5deg); } }
-    @media (prefers-reduced-motion: reduce) { .city-spider { animation: none; } }
 
     /* Sayaç şeridi */
     .stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
@@ -683,9 +673,6 @@
       <path d="M-10 342V190h96V342M96 342V135h74V342M180 342V212h110V342M300 342V108h84V342M394 342V175h64V342M640 342V150h92V342M742 342V200h78V342M830 342V48h96V342M936 342V164h82V342M1028 342V218h104V342M1142 342V126h76V342M1228 342V190h94V342M1332 342V144h120V342M121 135v-14h24v14M133 121v-26M248 212v-10M268 212v-10M245 202v-16h26v16zM244 186l14 -9l14 9zM433 175v-10M453 175v-10M430 165v-16h26v16zM429 149l14 -9l14 9zM697 150v-10M717 150v-10M694 140v-16h26v16zM693 124l14 -9l14 9zM844 48v-18h68v18M858 30v-14h40v14M878 16v-20M1092 218v-10M1112 218v-10M1089 208v-16h26v16zM1088 192l14 -9l14 9zM1168 126v-14h24v14M1180 112v-26M1406 144v-10M1426 144v-10M1403 134v-16h26v16zM1402 118l14 -9l14 9z" fill="#070914" stroke="#2a3060" stroke-width="1.5" stroke-linejoin="round"/>
       <path d="M384 108Q607 130 830 70" fill="none" stroke="#fff" stroke-opacity=".6"/>
       <path d="M123 205h5v7h-5zM108 223h5v7h-5zM123 277h5v7h-5zM123 295h5v7h-5zM222 246h5v7h-5zM222 264h5v7h-5zM312 232h5v7h-5zM312 304h5v7h-5zM327 322h5v7h-5zM436 191h5v7h-5zM697 202h5v7h-5zM712 202h5v7h-5zM857 82h5v7h-5zM902 82h5v7h-5zM902 118h5v7h-5zM902 172h5v7h-5zM948 180h5v7h-5zM948 216h5v7h-5zM1115 234h5v7h-5zM1070 252h5v7h-5zM1070 270h5v7h-5zM1055 288h5v7h-5zM1199 196h5v7h-5zM1184 214h5v7h-5zM1404 178h5v7h-5zM1434 214h5v7h-5zM1419 232h5v7h-5zM1359 268h5v7h-5zM1344 304h5v7h-5z" fill="#e11d2e"/><path d="M2 314h5v7h-5zM47 314h5v7h-5zM153 205h5v7h-5zM237 228h5v7h-5zM327 268h5v7h-5zM357 322h5v7h-5zM421 191h5v7h-5zM436 281h5v7h-5zM712 166h5v7h-5zM652 202h5v7h-5zM667 220h5v7h-5zM712 310h5v7h-5zM842 226h5v7h-5zM872 298h5v7h-5zM887 298h5v7h-5zM993 198h5v7h-5zM963 216h5v7h-5zM963 288h5v7h-5zM963 324h5v7h-5zM978 324h5v7h-5zM1100 234h5v7h-5zM1255 260h5v7h-5zM1300 260h5v7h-5zM1285 278h5v7h-5zM1404 304h5v7h-5zM1389 322h5v7h-5z" fill="#4a6dff"/><path d="M17 206h5v7h-5zM47 296h5v7h-5zM32 314h5v7h-5zM138 151h5v7h-5zM123 169h5v7h-5zM153 259h5v7h-5zM237 246h5v7h-5zM267 246h5v7h-5zM312 160h5v7h-5zM312 196h5v7h-5zM342 322h5v7h-5zM406 191h5v7h-5zM406 227h5v7h-5zM406 317h5v7h-5zM652 166h5v7h-5zM769 252h5v7h-5zM887 64h5v7h-5zM872 82h5v7h-5zM872 118h5v7h-5zM887 136h5v7h-5zM887 172h5v7h-5zM857 244h5v7h-5zM887 280h5v7h-5zM902 280h5v7h-5zM993 180h5v7h-5zM948 324h5v7h-5zM1085 234h5v7h-5zM1154 178h5v7h-5zM1300 206h5v7h-5zM1255 224h5v7h-5zM1300 242h5v7h-5zM1240 260h5v7h-5zM1270 296h5v7h-5zM1389 160h5v7h-5zM1419 178h5v7h-5z" fill="#fff" fill-opacity=".55"/>
-      <g class="city-spider"><path d="M775 83V128" stroke="#fff" stroke-opacity=".6"/>
-        <g transform="translate(760 152) scale(1.25 -1.25)" fill="#e11d2e" stroke="#e11d2e" stroke-width="1.5" stroke-linecap="round"><ellipse cx="12" cy="14" rx="4" ry="5" stroke="none"/><circle cx="12" cy="8" r="2.6" stroke="none"/><path fill="none" d="M8 12 3 8M8 14 2 14M8.5 16.5 4 21M16 12l5-4M16 14l6 0M15.5 16.5 20 21"/></g>
-      </g>
     </svg>
     <footer>© <span id="year">2026</span> Eylül Yılmaz</footer>
   </div>
