@@ -91,6 +91,8 @@
     main > section[id] { padding-top: 56px; padding-bottom: 56px; }
     main > section#iletisim { padding-bottom: 40px; }
 
+    @media (max-width: 639.98px) { header > .logo { display: none; } }
+
     /* Mobil menü: dar ekranda sığar, yine de taşarsa yana kayar */
     @media (max-width: 639.98px) {
       nav[aria-label="Ana menü"] { gap: 0; font-size: 12.5px; overflow-x: auto; scrollbar-width: none; margin: 0 -4px; }
@@ -173,6 +175,11 @@
     .city-q { font-family: Anton, Impact, sans-serif; font-size: clamp(24px, 4vw, 38px); line-height: 1.25; text-transform: uppercase; color: #fff; text-shadow: 2px 2px 0 #e11d2e; }
     .city-q span { color: #ff4a58; text-shadow: 2px 2px 0 #14205a; }
     .city svg { display: block; width: 100%; height: clamp(230px, 24vw, 360px); }
+    .hilal { filter: drop-shadow(0 0 10px rgba(246,238,211,.45)); }
+    .ekran { filter: drop-shadow(0 0 4px #35d6ff); }
+    .kayan { opacity: 0; animation: kayan 11s linear 2s infinite; }
+    @keyframes kayan { 0% { opacity: 0; transform: translate(1300px, -10px); } 3% { opacity: 1; } 12% { opacity: 1; } 16%, 100% { opacity: 0; transform: translate(800px, 115px); } }
+    @media (prefers-reduced-motion: reduce) { .kayan { animation: none; } }
     .city footer { padding: 14px 24px; background: #070914; border-top: 1px solid #1d2140; text-align: center; font-size: 13px; color: #9ea3c0; }
 
     /* Sayaç şeridi */
@@ -254,24 +261,22 @@
     .holo-web path, .holo-ring { fill: none; vector-effect: non-scaling-stroke; stroke-dasharray: 1; stroke-dashoffset: 1; }
     .holo-web path { stroke: #ff4a58; stroke-opacity: .45; stroke-width: 1; }
     .holo-ring { stroke: #e11d2e; stroke-opacity: .7; stroke-width: 1.5; }
-    .holo-spider path, .holo-spider circle { stroke: #ff3445; stroke-width: 3.2; stroke-dasharray: 1; stroke-dashoffset: 1; }
-    .holo-spider circle, .holo-spider path:last-child { fill: rgba(225,29,46,.35); }
-    .holo-spider { filter: drop-shadow(0 0 6px #e11d2e) drop-shadow(0 0 18px rgba(225,29,46,.6)); }
+    .holo-amblem { position: absolute; left: 34%; top: 34%; width: 32%; height: 32%; filter: drop-shadow(0 0 14px rgba(225,29,46,.6)); }
+    .holo.on .holo-amblem { animation: amblem .6s cubic-bezier(.2,.7,.2,1) .8s both; }
+    @keyframes amblem { from { opacity: 0; transform: scale(.7); } to { opacity: 1; transform: none; } }
     .holo-tag { opacity: 0; }
-    /* açılış: ışık yayılır → ağ çizilir → örümcek belirir → etiketler yansır */
+    /* açılış: ışık yayılır → ağ çizilir → etiketler yansır */
     .holo.on .holo-light { animation: spread 1.1s cubic-bezier(.2,.7,.2,1) both; }
     .holo.on .holo-web path { animation: draw 1.4s cubic-bezier(.3,.6,.2,1) .35s forwards; }
     .holo.on .holo-ring { animation: draw 1.6s ease-out .2s forwards; }
-    .holo.on .holo-spider path, .holo.on .holo-spider circle { animation: draw .9s ease-out .8s forwards; }
     .holo.on .holo-tag { animation: tagin .45s ease-out forwards; animation-delay: calc(1.3s + var(--i) * .09s); }
     @keyframes spread { 0% { clip-path: circle(0% at 50% 50%); opacity: 0; } 12% { opacity: 1; } 100% { clip-path: circle(72% at 50% 50%); opacity: 1; } }
     @keyframes draw { to { stroke-dashoffset: 0; } }
     @keyframes tagin { from { opacity: 0; filter: blur(4px); } to { opacity: 1; filter: none; } }
     @keyframes flick { 0%,100% { opacity: 1; } 90% { opacity: .55; } 91% { opacity: 1; } 93% { opacity: .7; } 94% { opacity: 1; } }
-    #holo-spider { cursor: pointer; pointer-events: auto; }
     @media (prefers-reduced-motion: reduce) {
       .float-tag, .holo.on * { animation: none !important; }
-      .holo-web path, .holo-ring, .holo-spider path, .holo-spider circle { stroke-dashoffset: 0; }
+      .holo-web path, .holo-ring { stroke-dashoffset: 0; }
       .holo-tag { opacity: 1; }
     }
 
@@ -365,12 +370,9 @@
             <g><path pathLength="1" d="M200 200 L390.0 200.0 M200 200 L364.5 295.0 M200 200 L295.0 364.5 M200 200 L200.0 390.0 M200 200 L105.0 364.5 M200 200 L35.5 295.0 M200 200 L10.0 200.0 M200 200 L35.5 105.0 M200 200 L105.0 35.5 M200 200 L200.0 10.0 M200 200 L295.0 35.5 M200 200 L364.5 105.0 "/><path pathLength="1" d="M245.0 200.0 Q239.1 210.5 239.0 222.5 Q228.6 228.6 222.5 239.0 Q210.5 239.1 200.0 245.0 Q189.5 239.1 177.5 239.0 Q171.4 228.6 161.0 222.5 Q160.9 210.5 155.0 200.0 Q160.9 189.5 161.0 177.5 Q171.4 171.4 177.5 161.0 Q189.5 160.9 200.0 155.0 Q210.5 160.9 222.5 161.0 Q228.6 171.4 239.0 177.5 Q239.1 189.5 245.0 200.0 Z M280.0 200.0 Q269.5 218.6 269.3 240.0 Q250.9 250.9 240.0 269.3 Q218.6 269.5 200.0 280.0 Q181.4 269.5 160.0 269.3 Q149.1 250.9 130.7 240.0 Q130.5 218.6 120.0 200.0 Q130.5 181.4 130.7 160.0 Q149.1 149.1 160.0 130.7 Q181.4 130.5 200.0 120.0 Q218.6 130.5 240.0 130.7 Q250.9 149.1 269.3 160.0 Q269.5 181.4 280.0 200.0 Z M315.0 200.0 Q300.0 226.8 299.6 257.5 Q273.2 273.2 257.5 299.6 Q226.8 300.0 200.0 315.0 Q173.2 300.0 142.5 299.6 Q126.8 273.2 100.4 257.5 Q100.0 226.8 85.0 200.0 Q100.0 173.2 100.4 142.5 Q126.8 126.8 142.5 100.4 Q173.2 100.0 200.0 85.0 Q226.8 100.0 257.5 100.4 Q273.2 126.8 299.6 142.5 Q300.0 173.2 315.0 200.0 Z M350.0 200.0 Q330.4 234.9 329.9 275.0 Q295.5 295.5 275.0 329.9 Q234.9 330.4 200.0 350.0 Q165.1 330.4 125.0 329.9 Q104.5 295.5 70.1 275.0 Q69.6 234.9 50.0 200.0 Q69.6 165.1 70.1 125.0 Q104.5 104.5 125.0 70.1 Q165.1 69.6 200.0 50.0 Q234.9 69.6 275.0 70.1 Q295.5 104.5 329.9 125.0 Q330.4 165.1 350.0 200.0 Z M385.0 200.0 Q360.8 243.1 360.2 292.5 Q317.7 317.7 292.5 360.2 Q243.1 360.8 200.0 385.0 Q156.9 360.8 107.5 360.2 Q82.3 317.7 39.8 292.5 Q39.2 243.1 15.0 200.0 Q39.2 156.9 39.8 107.5 Q82.3 82.3 107.5 39.8 Q156.9 39.2 200.0 15.0 Q243.1 39.2 292.5 39.8 Q317.7 82.3 360.2 107.5 Q360.8 156.9 385.0 200.0 Z "/></g>
             <circle class="holo-ring" pathLength="1" cx="200" cy="200" r="190"/>
           </svg>
-          <svg viewBox="0 0 100 100" id="holo-spider" class="holo-spider absolute left-1/2 top-1/2 h-[34%] w-[34%] -translate-x-1/2 -translate-y-1/2" aria-hidden="true">
-            <g fill="none" stroke-linecap="round" stroke-linejoin="round">
-              <path pathLength="1" d="M46 40 L34 29 L31 12 M45 44 L28 40 L16 28 M45 52 L28 58 L19 75 M46 58 L34 71 L32 90 M54 40 L66 29 L69 12 M55 44 L72 40 L84 28 M55 52 L72 58 L81 75 M54 58 L66 71 L68 90"/>
-              <circle pathLength="1" cx="50" cy="34" r="6"/>
-              <path pathLength="1" d="M50 41 C 59 47, 59 66, 50 78 C 41 66, 41 47, 50 41 Z"/>
-            </g>
+          <svg viewBox="0 0 100 100" class="holo-amblem" aria-hidden="true">
+            <circle cx="50" cy="50" r="46" fill="#0d0f1c" stroke="#e11d2e" stroke-width="4"/><circle cx="50" cy="50" r="39" fill="none" stroke="#e11d2e" stroke-opacity=".45" stroke-dasharray="2 5"/>
+            <g font-family="Anton, Impact, sans-serif" font-size="42" text-anchor="middle"><text x="52.5" y="68.5" fill="#e11d2e">EY</text><text x="50" y="66" fill="#fff">EY</text></g>
           </svg>
           <div class="holo-tag absolute -translate-x-1/2 -translate-y-1/2" style="left:50%;top:2.5%;--i:0">
             <span class="float-tag tech-tag flex items-center gap-1.5 whitespace-nowrap rounded-lg border border-edge bg-card px-2.5 py-1.5 text-xs font-medium sm:gap-2 sm:px-3.5 sm:py-2 sm:text-sm" style="animation-delay:-0s"><i class="h-1.5 w-1.5 rounded-full bg-white/70"></i>C#</span>
@@ -666,13 +668,26 @@
       <p class="city-q">Büyük güç, büyük <span lang="en">commit</span>’ler getirir.</p>
     </div>
     <svg viewBox="0 0 1440 340" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-      <defs><linearGradient id="gece" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e11d2e" stop-opacity="0"/><stop offset="1" stop-color="#e11d2e" stop-opacity=".28"/></linearGradient></defs>
+      <defs><linearGradient id="gece" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e11d2e" stop-opacity="0"/><stop offset="1" stop-color="#e11d2e" stop-opacity=".28"/></linearGradient><linearGradient id="iz"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#8fb3ff" stop-opacity="0"/></linearGradient></defs>
       <rect width="1440" height="340" fill="url(#gece)"/>
       <path d="M-10 340V149h46V340zM38 340V170h58V340zM101 340V168h65V340zM173 340V175h78V340zM257 340V224h95V340zM355 340V174h88V340zM443 340V199h87V340zM539 340V237h94V340zM638 340V175h101V340zM745 340V150h80V340zM834 340V214h68V340zM910 340V234h65V340zM977 340V218h71V340zM1057 340V170h79V340zM1144 340V220h49V340zM1198 340V204h76V340zM1275 340V244h100V340zM1378 340V177h66V340z" fill="#0d1230"/>
+      <path class="hilal" transform="translate(556 58)" d="M4.4 -24.6A25 25 0 1 0 24.6 -4.4A21 21 0 1 1 4.4 -24.6z" fill="#f6eed3"/>
+      <g class="kayan"><g transform="rotate(-14)"><path d="M0 -1.6L110 0L0 1.6z" fill="url(#iz)"/><circle r="2.4" fill="#fff"/></g></g>
       <path d="M549,214L458 178M549,214L458 250M549,214L478 341M549,214L622 341M549,214L640 240M549,214L640 168M549,214L549 113M524,204Q526,214 524,224Q529,235 529,250Q549,246 569,250Q570,233 574,221Q572,211 574,201Q560,195 549,186Q538,197 524,204M502,195Q506,214 502,233Q511,252 512,280Q549,273 587,280Q587,250 596,228Q592,209 596,190Q570,180 549,161Q528,182 502,195M480,187Q487,214 480,241Q494,270 495,311Q550,301 604,311Q605,266 618,234Q611,207 618,179Q580,164 549,137Q518,167 480,187" fill="none" stroke="#fff" stroke-opacity=".38"/>
       <path d="M-10 342V190h96V342M96 342V135h74V342M180 342V212h110V342M300 342V108h84V342M394 342V175h64V342M640 342V150h92V342M742 342V200h78V342M830 342V48h96V342M936 342V164h82V342M1028 342V218h104V342M1142 342V126h76V342M1228 342V190h94V342M1332 342V144h120V342M121 135v-14h24v14M133 121v-26M248 212v-10M268 212v-10M245 202v-16h26v16zM244 186l14 -9l14 9zM433 175v-10M453 175v-10M430 165v-16h26v16zM429 149l14 -9l14 9zM697 150v-10M717 150v-10M694 140v-16h26v16zM693 124l14 -9l14 9zM844 48v-18h68v18M858 30v-14h40v14M878 16v-20M1092 218v-10M1112 218v-10M1089 208v-16h26v16zM1088 192l14 -9l14 9zM1168 126v-14h24v14M1180 112v-26M1406 144v-10M1426 144v-10M1403 134v-16h26v16zM1402 118l14 -9l14 9z" fill="#070914" stroke="#2a3060" stroke-width="1.5" stroke-linejoin="round"/>
       <path d="M384 108Q607 130 830 70" fill="none" stroke="#fff" stroke-opacity=".6"/>
       <path d="M123 205h5v7h-5zM108 223h5v7h-5zM123 277h5v7h-5zM123 295h5v7h-5zM222 246h5v7h-5zM222 264h5v7h-5zM312 232h5v7h-5zM312 304h5v7h-5zM327 322h5v7h-5zM436 191h5v7h-5zM697 202h5v7h-5zM712 202h5v7h-5zM857 82h5v7h-5zM902 82h5v7h-5zM902 118h5v7h-5zM902 172h5v7h-5zM948 180h5v7h-5zM948 216h5v7h-5zM1115 234h5v7h-5zM1070 252h5v7h-5zM1070 270h5v7h-5zM1055 288h5v7h-5zM1199 196h5v7h-5zM1184 214h5v7h-5zM1404 178h5v7h-5zM1434 214h5v7h-5zM1419 232h5v7h-5zM1359 268h5v7h-5zM1344 304h5v7h-5z" fill="#e11d2e"/><path d="M2 314h5v7h-5zM47 314h5v7h-5zM153 205h5v7h-5zM237 228h5v7h-5zM327 268h5v7h-5zM357 322h5v7h-5zM421 191h5v7h-5zM436 281h5v7h-5zM712 166h5v7h-5zM652 202h5v7h-5zM667 220h5v7h-5zM712 310h5v7h-5zM842 226h5v7h-5zM872 298h5v7h-5zM887 298h5v7h-5zM993 198h5v7h-5zM963 216h5v7h-5zM963 288h5v7h-5zM963 324h5v7h-5zM978 324h5v7h-5zM1100 234h5v7h-5zM1255 260h5v7h-5zM1300 260h5v7h-5zM1285 278h5v7h-5zM1404 304h5v7h-5zM1389 322h5v7h-5z" fill="#4a6dff"/><path d="M17 206h5v7h-5zM47 296h5v7h-5zM32 314h5v7h-5zM138 151h5v7h-5zM123 169h5v7h-5zM153 259h5v7h-5zM237 246h5v7h-5zM267 246h5v7h-5zM312 160h5v7h-5zM312 196h5v7h-5zM342 322h5v7h-5zM406 191h5v7h-5zM406 227h5v7h-5zM406 317h5v7h-5zM652 166h5v7h-5zM769 252h5v7h-5zM887 64h5v7h-5zM872 82h5v7h-5zM872 118h5v7h-5zM887 136h5v7h-5zM887 172h5v7h-5zM857 244h5v7h-5zM887 280h5v7h-5zM902 280h5v7h-5zM993 180h5v7h-5zM948 324h5v7h-5zM1085 234h5v7h-5zM1154 178h5v7h-5zM1300 206h5v7h-5zM1255 224h5v7h-5zM1300 242h5v7h-5zM1240 260h5v7h-5zM1270 296h5v7h-5zM1389 160h5v7h-5zM1419 178h5v7h-5z" fill="#fff" fill-opacity=".55"/>
+      <!-- Çatıda kod yazan biri -->
+      <g transform="translate(648 150) scale(1.25)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 -3L-8 -3L-9 9" stroke="#8a92b3" stroke-width="4"/><path d="M4 -4Q6 -12 2 -16" stroke="#4a6dff" stroke-width="9"/>
+        <circle cx="0" cy="-22" r="5.4" fill="#4a6dff"/><ellipse cx="-2.2" cy="-21.6" rx="3" ry="3.6" fill="#ffd9b8"/>
+        <path d="M2 -14L-5 -8" stroke="#8fa6ff" stroke-width="3"/><path class="ekran" d="M-4 -6.5H-12L-15 -14" stroke="#dffaff" stroke-width="1.8"/>
+      </g>
+      <!-- Çatı kedisi -->
+      <g transform="translate(962 164) scale(1.3)" fill="#ff9f43">
+        <path d="M-4 -2Q-14 0 -13 -9" fill="none" stroke="#ff9f43" stroke-width="2.6" stroke-linecap="round"/><ellipse cx="0" cy="-7" rx="5.6" ry="7.6"/><circle cx="1" cy="-17" r="5"/><path d="M-3.6 -19L-3.4 -25L.4 -21.5zM5.6 -19L5.4 -25L1.6 -21.5z"/>
+        <circle cx="-.8" cy="-17.4" r=".9" fill="#07080f"/><circle cx="3" cy="-17.4" r=".9" fill="#07080f"/>
+      </g>
     </svg>
     <footer>© <span id="year">2026</span> Eylül Yılmaz</footer>
   </div>
@@ -825,10 +840,10 @@
     document.querySelector('#thread svg').addEventListener('click', () => scrollTo({ top: 0, behavior: 'smooth' }));
     document.querySelector('#thread svg').insertAdjacentHTML('afterbegin', '<title>Başa dön</title>');
 
-    // örümceğe tıkla: projeksiyon yeniden yayılır
+    // ağa tıkla: projeksiyon yeniden yayılır
     (() => {
       const holo = document.getElementById('holo');
-      document.getElementById('holo-spider').addEventListener('click', () => {
+      holo.addEventListener('click', () => {
         holo.classList.remove('on'); void holo.offsetWidth; holo.classList.add('on');
       });
     })();
