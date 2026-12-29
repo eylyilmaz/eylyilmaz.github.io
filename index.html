@@ -27,7 +27,6 @@
     body { background: #06070e; }
 
     /* Örümcek ağı çizgileri */
-    .web-line { stroke: currentColor; stroke-width: 1; fill: none; vector-effect: non-scaling-stroke; }
 
     /* Başlıklar: kırmızı gölgeli çizgi roman havası */
     .hero-name { text-shadow: 5px 5px 0 #e11d2e; }
@@ -37,13 +36,16 @@
     /* Kartlar */
     .card { position: relative; overflow: hidden; background: #0d0f1c; border: 1px solid #1d2140; border-radius: 16px;
             transition: transform .3s cubic-bezier(.2,.7,.2,1), border-color .3s, box-shadow .3s; }
-    .card .corner-web { position: absolute; right: -1px; top: -1px; width: 130px; height: 130px; color: #e11d2e; opacity: .0; transform: scaleX(-1);
-      clip-path: circle(0% at 0 0); transition: clip-path .6s cubic-bezier(.2,.7,.2,1), opacity .3s; pointer-events: none; z-index: 1; }
+    /* üstüne gelince köşede çizgi roman noktaları */
+    .card { isolation: isolate; }
+    .card::before { content: ""; position: absolute; z-index: -1; right: 0; top: 0; width: 210px; height: 150px; pointer-events: none; opacity: 0; transform: translate(14px, -14px); transition: opacity .35s, transform .45s cubic-bezier(.2,.7,.2,1);
+      background: radial-gradient(circle, rgba(225,29,46,.75) 1.5px, transparent 2px) 0 0 / 9px 9px;
+      -webkit-mask: radial-gradient(ellipse at 100% 0, #000 8%, transparent 70%); mask: radial-gradient(ellipse at 100% 0, #000 8%, transparent 70%); }
     .card::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .3s;
       background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 0%), rgba(225,29,46,.13), transparent 45%); }
     .card:hover::after { opacity: 1; }
     .card:hover, .card:focus-within { transform: translateY(-4px); border-color: #e11d2e; box-shadow: 0 14px 40px -18px rgba(225,29,46,.6); }
-    .card:hover .corner-web, .card:focus-within .corner-web { opacity: .6; clip-path: circle(145% at 0 0); }
+    .card:hover::before, .card:focus-within::before { opacity: 1; transform: none; }
     .proj-shot img { transition: transform .5s cubic-bezier(.2,.7,.2,1); }
     .card:hover .proj-shot img { transform: scale(1.035); }
     .proj-shot { box-shadow: 0 20px 50px -30px rgba(225,29,46,.55); }
@@ -84,7 +86,7 @@
     .stat:hover { border-color: rgba(225,29,46,.7); transform: translateY(-3px); }
 
     /* Fareyi takip eden ağ */
-    #webcanvas { position: fixed; inset: 0; z-index: 1; pointer-events: none; }
+    #webcanvas { opacity: .55; position: fixed; inset: 0; z-index: 1; pointer-events: none; }
 
 
     /* Bölüm aralıkları: iki bölüm arası 160px yerine 112px, footer üstü sıkı */
@@ -313,7 +315,7 @@
 
     @media (prefers-reduced-motion: reduce) {
       .intro > * { animation: none; opacity: 1; }
-      .card, .card .corner-web, .web-btn { transition: none; }
+      .card, .card::before, .web-btn { transition: none; }
       .card:hover, .card:focus-within { transform: none; }
       html { scroll-behavior: auto; }
     }
@@ -322,16 +324,6 @@
   </style>
 </head>
 <body class="font-sans text-white antialiased selection:bg-web selection:text-white">
-
-  <!-- Ağ deseni (tekrar kullanılır) -->
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-    <symbol id="web" viewBox="0 0 200 200">
-      <g class="web-line">
-        <path d="M0 0 L200 0 M0 0 L190 70 M0 0 L150 150 M0 0 L70 190 M0 0 L0 200"/>
-        <path d="M45 0 Q42 30 0 45 M90 0 Q80 62 0 90 M135 0 Q118 92 0 135 M180 0 Q150 120 0 180"/>
-      </g>
-    </symbol>
-  </svg>
 
   <!-- Kaydırdıkça inen örümcek -->
   <div id="thread" aria-hidden="true">
@@ -342,12 +334,10 @@
     </svg>
   </div>
 
-  <!-- Arka plan ışıkları ve köşe ağları -->
+  <!-- Arka plan ışıkları -->
   <div class="pointer-events-none fixed inset-0 z-0" aria-hidden="true">
     <div class="absolute -right-40 -top-40 h-[28rem] w-[28rem] rounded-full bg-web/20 blur-[120px]"></div>
     <div class="absolute -bottom-48 -left-40 h-[30rem] w-[30rem] rounded-full bg-blue/20 blur-[130px]"></div>
-    <svg class="absolute left-0 top-0 h-56 w-56 text-white/15 sm:h-80 sm:w-80"><use href="#web"/></svg>
-    <svg class="absolute bottom-0 right-0 h-56 w-56 rotate-180 text-white/10 sm:h-80 sm:w-80"><use href="#web"/></svg>
   </div>
   <canvas id="webcanvas" aria-hidden="true"></canvas>
 
@@ -446,7 +436,6 @@
         <h2 class="h2 text-4xl sm:text-5xl">Eğitim &amp; Başarılar</h2>
         <div class="edu mt-9">
           <article class="card p-6 sm:p-7">
-            <svg class="corner-web" aria-hidden="true"><use href="#web"/></svg>
             <div class="flex h-11 w-11 items-center justify-center rounded-xl border border-edge text-web">
               <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 9 10-5 10 5-10 5L2 9Z"/><path d="M6 11.5V16c0 1.4 2.7 3 6 3s6-1.6 6-3v-4.5"/></svg>
             </div>
@@ -456,7 +445,6 @@
             <span class="honor"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="m8.5 14.5-1.5 7 5-3 5 3-1.5-7"/></svg>Yüksek Onur Belgesi</span>
           </article>
           <article class="card p-6 sm:p-7">
-            <svg class="corner-web" aria-hidden="true"><use href="#web"/></svg>
             <div class="flex items-center justify-between gap-4">
               <div class="flex h-11 w-11 items-center justify-center rounded-xl border border-edge text-web"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
             </div>
@@ -482,7 +470,6 @@
         <div class="pgrid mt-9">
 
           <article class="card wide flex flex-col p-6 sm:p-7">
-            <svg class="corner-web" aria-hidden="true"><use href="#web"/></svg>
             <div class="grid gap-7 lg:grid-cols-[1.05fr_1fr] lg:items-center">
               <div>
               <div class="flex items-center justify-between gap-4">
@@ -510,7 +497,6 @@
           </article>
 
           <article class="card wide flex flex-col p-6 sm:p-7">
-            <svg class="corner-web" aria-hidden="true"><use href="#web"/></svg>
             <div class="split-rev">
               <a href="https://vizyon-v2.onrender.com/" target="_blank" rel="noopener noreferrer" class="proj-shot block overflow-hidden rounded-xl border border-edge " aria-label="Vizyon v2 ana sayfa ekran görüntüsü (canlı siteyi aç)"><img src="img/vizyon-v2.webp" alt="Vizyon v2: giriş yapmış örnek kullanıcının ana sayfası, kaldığı diziler ve izleme listesi" width="960" height="600" loading="lazy" class="block h-auto w-full" /></a>
               <div>
@@ -540,7 +526,6 @@
           </article>
 
           <article class="card wide flex flex-col p-6 sm:p-7">
-            <svg class="corner-web" aria-hidden="true"><use href="#web"/></svg>
             <div class="grid gap-7 lg:grid-cols-[1.05fr_1fr] lg:items-center">
               <div>
                 <div class="flex items-center justify-between gap-4">
@@ -567,7 +552,6 @@
           </article>
 
           <article class="card wide flex flex-col p-6 sm:p-7">
-            <svg class="corner-web" aria-hidden="true"><use href="#web"/></svg>
             <div class="flex h-11 w-11 items-center justify-center rounded-xl border border-edge text-web">
               <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.2 7.8 8 9 4.8-1.2 8-4.5 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg>
             </div>
@@ -729,7 +713,6 @@
     ];
     document.getElementById('skills').innerHTML = groups.map(([g, items]) => `
       <article class="card">
-        <svg class="corner-web" aria-hidden="true"><use href="#web"/></svg>
         <h3>${g}</h3>
         <ul class="sk-list">${items.map(n => `<li>${n}</li>`).join('')}</ul>
       </article>`).join('');
