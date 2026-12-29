@@ -85,6 +85,13 @@
     .stat { transition: border-color .3s, transform .3s; }
     .stat:hover { border-color: rgba(225,29,46,.7); transform: translateY(-3px); }
 
+    /* Arka plan: sağ kenardan uzanan büyük ağ, kaydırdıkça hafifçe oynar */
+    #arka-ag { position: absolute; right: 0; top: -8vh; width: min(72vw, 980px); height: 116vh; opacity: calc(var(--gor, 0) * .38); transform-origin: 96% 45%; }
+    .ciy { animation: ciy 5s ease-in-out infinite alternate; } .ciy2 { animation-delay: -2.5s; }
+    @keyframes ciy { from { opacity: .3; } to { opacity: 1; } }
+    @media (max-width: 640px) { #arka-ag { width: 100vw; opacity: calc(var(--gor, 0) * .24); } }
+    @media (prefers-reduced-motion: reduce) { .ciy { animation: none; } }
+
     /* Fareyi takip eden ağ */
     #webcanvas { opacity: .55; position: fixed; inset: 0; z-index: 1; pointer-events: none; }
 
@@ -338,6 +345,11 @@
   <div class="pointer-events-none fixed inset-0 z-0" aria-hidden="true">
     <div class="absolute -right-40 -top-40 h-[28rem] w-[28rem] rounded-full bg-web/20 blur-[120px]"></div>
     <div class="absolute -bottom-48 -left-40 h-[30rem] w-[30rem] rounded-full bg-blue/20 blur-[130px]"></div>
+    <svg id="arka-ag" viewBox="0 0 800 900" preserveAspectRatio="xMaxYMid slice">
+      <defs><linearGradient id="ag-renk" gradientUnits="userSpaceOnUse" x1="770" y1="200" x2="120" y2="760"><stop offset="0" stop-color="#ff4a58"/><stop offset=".55" stop-color="#7a5cff"/><stop offset="1" stop-color="#4a6dff"/></linearGradient>
+        <radialGradient id="ag-sil" gradientUnits="userSpaceOnUse" cx="770" cy="400" r="720"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#fff" stop-opacity=".6"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><mask id="ag-maske" maskUnits="userSpaceOnUse" x="0" y="0" width="800" height="900"><rect width="800" height="900" fill="url(#ag-sil)"/></mask></defs>
+      <g mask="url(#ag-maske)"><path d="M770 400L867 1327M770 400L634 1260M770 400L383 1143M770 400L76 955M770 400L-51 642M770 400L-156 300M770 400L-12 -51M770 400L249 -301M770 400L542 -503M770 400L908 -524M775 447Q769 443 763 443M763 444Q758 439 750 437M750 438Q746 433 734 428M735 428Q736 422 728 413M728 412Q731 407 722 395M723 395Q732 392 730 377M730 377Q741 378 743 364M743 364Q753 368 758 354M758 354Q768 364 777 354M779 489Q768 479 757 484M757 482Q748 470 733 470M733 471Q725 458 703 454M704 453Q706 437 690 424M692 423Q698 410 682 390M682 390Q699 381 694 356M695 357Q716 356 720 333M720 333Q739 338 748 314M748 314Q766 328 783 311M784 535Q767 518 750 527M750 525Q737 505 714 507M714 508Q702 486 671 479M669 481Q673 455 648 436M650 435Q660 413 638 386M635 385Q662 369 657 335M656 334Q688 332 695 300M694 298Q723 303 737 270M737 268Q764 289 790 267M790 588Q767 562 742 575M742 574Q724 546 691 552M692 550Q675 518 629 513M630 512Q638 474 607 448M604 449Q615 416 580 379M724 217Q762 242 798 211M796 647Q766 611 734 629M734 629Q709 591 665 601M667 598Q644 555 584 549M585 548Q594 496 550 465M551 464Q567 420 521 373M523 373Q571 340 560 279M562 280Q618 269 628 210M631 213Q683 217 708 156M803 714Q764 669 723 694M724 691Q692 642 637 656M492 482Q514 425 460 366M505 247Q577 233 591 160M593 162Q660 168 693 96M693 94Q757 136 816 91M811 790Q763 729 713 757M713 762Q673 700 604 718M607 713Q573 641 480 632M478 633Q491 550 420 503M425 502Q451 430 382 358M380 358Q457 303 439 209M441 210Q532 194 552 107M551 105Q633 109 673 17M674 20Q753 72 827 16M820 876Q761 806 699 848M700 841Q654 761 573 778M571 781Q528 694 412 686M414 685Q429 583 341 526M295 348Q390 282 373 171M369 168Q481 149 506 46M502 40Q604 50 655 -55M653 -64Q750 -5 841 -77M686 931Q629 836 529 862M531 859Q476 756 333 749M341 743Q364 618 266 548M263 549Q299 442 194 338M287 121Q417 91 442 -41M448 -33Q569 -27 629 -158M629 -158Q746 -87 855 -170M842 1082Q758 974 671 1027M670 1033Q604 914 489 939M260 808Q283 659 162 579M166 578Q207 449 79 325M386 -116Q529 -113 600 -273M602 -265Q742 -186 873 -291" fill="none" stroke="url(#ag-renk)" stroke-width="1.1"/><g class="ciy" fill="#ffd3d7"><circle cx="803" cy="714" r="2.5"/><circle cx="593" cy="162" r="1.4"/><circle cx="713" cy="762" r="2.0"/><circle cx="674" cy="20" r="2.3"/><circle cx="502" cy="40" r="1.7"/><circle cx="670" cy="1033" r="1.6"/></g><g class="ciy ciy2" fill="#c9d4ff"><circle cx="562" cy="280" r="1.5"/><circle cx="492" cy="482" r="2.4"/><circle cx="693" cy="94" r="1.5"/><circle cx="607" cy="713" r="2.6"/><circle cx="414" cy="685" r="2.5"/><circle cx="287" cy="121" r="2.1"/><circle cx="386" cy="-116" r="1.6"/></g></g>
+    </svg>
   </div>
   <canvas id="webcanvas" aria-hidden="true"></canvas>
 
@@ -822,6 +834,19 @@
         requestAnimationFrame(frame);
       }
       frame();
+    })();
+
+    // arka plan ağı: girişte ve şehirde silinir, aradaki bölümlerde belirir; kaydırdıkça hafifçe döner
+    (() => {
+      const ag = document.getElementById('arka-ag'), sehir = document.querySelector('.city');
+      const sabit = matchMedia('(prefers-reduced-motion: reduce)').matches, sinir = v => Math.min(1, Math.max(0, v));
+      const ayarla = () => {
+        const t = scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight);
+        const giris = sinir((scrollY / innerHeight - .35) / .5), son = sinir((sehir.getBoundingClientRect().top / innerHeight - .6) / .4);
+        ag.style.setProperty('--gor', Math.min(giris, son).toFixed(2));
+        if (!sabit) ag.style.transform = `translateY(${(-t * 6).toFixed(2)}vh) rotate(${(t * 9).toFixed(2)}deg)`;
+      };
+      addEventListener('scroll', ayarla, { passive: true }); addEventListener('resize', ayarla); ayarla();
     })();
 
     // hover efektleri için imleç konumu
