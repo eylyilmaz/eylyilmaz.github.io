@@ -9,10 +9,12 @@ Yazılım öğrencisi ve backend geliştirici adayı olarak kendimi, eğitimimi,
 - **Giriş:** kısa tanıtım, “Projelerimi gör” ve GitHub profili bağlantıları
 - **Hakkımda:** backend geliştirme odağım ve öğrenme yaklaşımım
 - **Eğitim & Başarılar:** Anadolu Üniversitesi Bilişim Teknolojileri MYO, Arka-Yüz Yazılım Geliştirme (2. sınıf), Yüksek Onur Belgesi
-- **Teknik Yetenekler:** C#, ASP.NET Core, MySQL, HTML5, CSS3, JavaScript, Tailwind CSS
+- **Teknik Yetenekler:** Node.js, Express, C#, ASP.NET Core, MySQL, HTML5, CSS3, JavaScript, Tailwind CSS
 - **Projelerim:**
-  - *Sigorta Takip Sistemi (Staj Projesi):* C#, ASP.NET Core MVC, Entity Framework Core ve MySQL ile poliçe, müşteri ve süreç takibi yapan web tabanlı sigorta yönetim sistemi
-  - *Sigorta Şirketi Sitesi:* HTML, CSS ve JavaScript ile hazırlanmış kurumsal tanıtım sitesi
+  - *Dizge:* kayıt, takip ve tahsilat için çalışma alanı; Node.js, Express, MySQL (TiDB Cloud) · https://dizge.onrender.com
+  - *Vizyon v2:* kullanıcı girişli film ve dizi takip uygulaması; Node.js, Express, MySQL (TiDB Cloud) · https://vizyon-v2.onrender.com
+  - *Vizyon:* film ve dizi keşif uygulaması; HTML, CSS, JavaScript · https://eylyilmaz.github.io/vizyon
+  - *Sigorta Takip Sistemi (Staj ve Kişisel Proje):* C#, ASP.NET Core MVC, Entity Framework Core ve MySQL ile poliçe, müşteri ve süreç takibi yapan web tabanlı sigorta yönetim sistemi
 - **İletişim:** e-posta ve GitHub bağlantıları
 
 ## Tasarım
