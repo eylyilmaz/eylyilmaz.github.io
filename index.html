@@ -175,7 +175,7 @@
     .sk-list li:hover { border-color: #e11d2e; box-shadow: 0 0 18px -6px rgba(225,29,46,.7); }
 
     /* Vizyon v2 mimarisi */
-    .flow { display: grid; }
+    .flow { display: grid; margin-top: 40px; }
     .flow > .node { display: flex; flex-direction: column; justify-content: center; }
     .node { position: relative; background: #0d0f1c; border: 1px solid #1d2140; border-radius: 16px; padding: 18px 20px; }
     .node.main { border-color: rgba(225,29,46,.7); box-shadow: 0 0 50px -18px rgba(225,29,46,.8); }
@@ -533,6 +533,43 @@
             <p class="mt-auto pt-6 text-sm text-mist"><span class="mr-2 inline-block h-2 w-2 rounded-full bg-blue"></span>Kaynak kod paylaşılmadı</p>
           </article>
 
+        </div>
+      </section>
+
+      <!-- Dizge mimarisi -->
+      <section id="mimari-dizge" class="scroll-mt-6 py-20">
+        <h2 class="h2 text-4xl sm:text-5xl">Dizge Nasıl Çalışıyor?</h2>
+        <p class="mt-6 max-w-2xl text-mist">Öne çıkan projemin arka yüzü: hesap açmadan denersen veriler yalnızca tarayıcında kalır; hesabınla girince çalışma alanın sunucu üzerinden veritabanına kaydedilir.</p>
+        <div class="flow mt-12">
+          <div class="node">
+            <div class="k">İstemci</div>
+            <h4>Tarayıcı</h4>
+            <p>HTML, CSS ve JavaScript arayüzü. Tablolar, takvim, kanban ve tahsilat ekranları.</p>
+          </div>
+          <div class="wire"><em>istek / JSON</em></div>
+          <div class="node main">
+            <div class="k">Sunucu · Render</div>
+            <h4>Node.js + Express API</h4>
+            <p>Kayıt / giriş, yetki kontrolü, gelen veriyi doğrulama ve kaydetme, yönetici paneli.</p>
+          </div>
+          <div class="branch">
+            <div class="branch-row">
+              <div class="wire"><em>SQL</em></div>
+              <div class="node">
+                <div class="k">Veritabanı</div>
+                <h4>TiDB Cloud</h4>
+                <p>MySQL uyumlu. Kullanıcılar, oturumlar ve çalışma alanları. Şifreler yalnızca bcrypt özetiyle saklanır.</p>
+              </div>
+            </div>
+            <div class="branch-row">
+              <div class="wire"><em>kod gönder</em></div>
+              <div class="node">
+                <div class="k">Dış servis</div>
+                <h4>Brevo E-posta</h4>
+                <p>Hesap doğrulama ve şifre sıfırlama kodlarını e-postayla gönderir.</p>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
