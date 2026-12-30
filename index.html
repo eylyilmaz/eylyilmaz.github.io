@@ -53,6 +53,11 @@
     .boom { display: inline-block; rotate: -6deg; margin: -12px -8px -12px 0; filter: drop-shadow(2px 2px 0 #14205a); }
     .boom > span { display: block; padding: 17px 22px; background: #e11d2e; color: #fff; font-family: Anton, Impact, sans-serif; font-size: 14px; line-height: 1; letter-spacing: .03em; text-transform: uppercase; white-space: nowrap; clip-path: polygon(50.0% 0.0%, 56.4% 13.6%, 65.9% 6.3%, 68.5% 18.0%, 82.1% 11.7%, 78.3% 26.2%, 90.3% 26.8%, 84.8% 37.3%, 99.2% 41.3%, 87.0% 50.0%, 95.8% 58.1%, 84.8% 62.7%, 93.3% 75.0%, 78.3% 73.8%, 79.9% 85.6%, 68.5% 82.0%, 67.1% 97.0%, 56.4% 86.4%, 50.0% 96.5%, 43.6% 86.4%, 32.9% 97.0%, 31.5% 82.0%, 20.1% 85.6%, 21.7% 73.8%, 6.7% 75.0%, 15.2% 62.7%, 4.2% 58.1%, 13.0% 50.0%, 0.8% 41.3%, 15.2% 37.3%, 9.7% 26.7%, 21.7% 26.2%, 17.9% 11.7%, 31.5% 18.0%, 34.1% 6.3%, 43.6% 13.6%); }
 
+    /* Açık kaynak katkısı */
+    .katki dl { display: grid; gap: 1.1rem; margin: 0; }
+    .katki dt { color: #fff; font-weight: 600; }
+    .katki dd { margin: .15rem 0 0; color: #a3a8c9; line-height: 1.6; }
+    .pbadge.acik { color: #b9c6ff; border-color: #2b50d9; background: rgba(43,80,217,.14); }
     .tag { border: 1px solid #1d2140; transition: border-color .3s, background-color .3s, color .3s; }
     .card:hover .tag { border-color: #2b50d9; background: rgba(43,80,217,.12); color: #fff; }
 
@@ -201,7 +206,8 @@
     .pgrid > .card .h-11.w-11 { position: relative; }
     .pgrid > .card .h-11.w-11::after { content: "Sayı #" counter(sayi); position: absolute; left: calc(100% + 12px); white-space: nowrap; font-family: Anton, Impact, sans-serif; font-size: 14px; letter-spacing: .05em; text-transform: uppercase; color: #9ea3c0; }
 
-    @media (max-width: 385px) { .pgrid > .card .h-11.w-11::after { content: none; } }
+    .pgrid > .katki .h-11.w-11::after { content: "Konuk sayı"; }
+    @media (max-width: 385px) { .pgrid > .card .h-11.w-11::after { content: none !important; } }
 
     /* Sayfa sonu: gece şehri */
     .city { margin-top: 24px; overflow: hidden; }
@@ -604,6 +610,31 @@
               <li class="tag rounded-lg px-3 py-1.5 text-sm text-mist">Entity Framework Core</li>
               <li class="tag rounded-lg px-3 py-1.5 text-sm text-mist">MySQL</li>
             </ul>
+          </article>
+
+          <!-- Açık kaynak katkısı -->
+          <article class="card wide katki flex flex-col p-6 sm:p-7" id="acik-kaynak">
+            <div class="grid gap-7 lg:grid-cols-[1.05fr_1fr] lg:items-center">
+              <div>
+                <div class="flex items-center justify-between gap-4">
+                  <div class="flex h-11 w-11 items-center justify-center rounded-xl border border-edge text-web">
+                    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.5"/><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="8" r="2.5"/><path d="M6 7.5v9M18 10.5c0 4-6 3.5-11 6.5"/></svg>
+                  </div>
+                  <span class="pbadge acik">Açık kaynak katkım</span>
+                </div>
+                <h3 class="proj-name mt-6"><span class="flow-name">Smooth</span> <small>Başkasının projesi, benim katkım</small></h3>
+                <p class="mt-3 leading-relaxed text-mist">Windows 11 için Rust ile yazılmış bir görev çubuğu. 10 değişikliğim 0.7.0 sürümünde yayınlandı, birinde de ortak yazarım.</p>
+                <div class="mt-6 flex flex-wrap gap-3">
+                  <a href="https://github.com/fursonek/smooth/commits/main/?author=eylyilmaz" target="_blank" rel="noopener noreferrer" class="web-btn rounded-lg border border-blue/60 bg-navy px-4 py-2.5 text-sm font-semibold text-white transition hover:border-white">Değişikliklerimi gör</a>
+                </div>
+                <p class="mt-3 text-xs text-mist">Claude Code yardımıyla yazıldı.</p>
+              </div>
+              <dl>
+                <div><dt>Wi-Fi</dt><dd>Bağlantıyı kesmeden önce sormasını ve kayıtlı ağları unutmayı ekledim. Adında ü gibi harfler olan ağlara bağlanamama sorununu düzelttim.</dd></div>
+                <div><dt>Türkçe</dt><dd>“yarın 5'te kahve” gibi yazılan gün ve saatleri anlamasını sağladım. Mesajlardaki Türkçe giriş kodlarını da tanıyor.</dd></div>
+                <div><dt>Simgeler</dt><dd>Uçak modu simgesini ve simgelerin açıklamalarını ekledim. Yeni Windows sürümlerinde görünmeyen kamera simgesini düzelttim.</dd></div>
+              </dl>
+            </div>
           </article>
 
         </div>
